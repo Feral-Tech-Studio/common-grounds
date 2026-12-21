@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Session state: if this turn produces a decision, a correction, a finished piece of work or a new open question that a future session would need, use the save-state skill to update the file of this session in .claude/sessions/ before the final reply. Skip it for small talk, simple questions and turns that change nothing worth keeping.'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/load-session.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
