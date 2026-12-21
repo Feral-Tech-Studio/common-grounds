@@ -45,6 +45,8 @@ rules) are defined in
 
 ## Full list
 
+Sorted by milestone, then by number. The notes below follow the same order.
+
 ### Architecture decisions
 
 | Nº | Type | Title | Areas | Phase | Milestone | State |
@@ -52,22 +54,22 @@ rules) are defined in
 | ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
 | ADR-002 | ADR | Validate and compile ADRs in CI | process, quality | MVP | M0 | 📝 Draft |
 | ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | 📝 Draft |
+| ADR-013 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
 | ADR-004 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
-| ADR-005 | ADR | Snapshot prices and catalog when an order is closed | platform, domain | MVP | M4 | |
 | ADR-006 | ADR | Permission model based on resource grants | access, platform | MVP | M2 | |
 | ADR-007 | ADR | Identity of guests who join by link | access, domain | MVP | M2 | |
 | ADR-008 | ADR | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
-| ADR-009 | ADR | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
-| ADR-010 | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | ADR-011 | ADR | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| ADR-009 | ADR | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
 | ADR-012 | ADR | Authentication library: Better Auth | access, platform | MVP | M3 | |
-| ADR-013 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
 | ADR-014 | ADR | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
 | ADR-015 | ADR | ORM and migrations: Drizzle | platform | MVP | M3 | |
 | ADR-016 | ADR | Front end as a PWA (React + Vite) | platform, ux | MVP | M3 | |
 | ADR-017 | ADR | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | ADR-018 | ADR | Testing strategy | quality, access | MVP | M3 | |
 | ADR-019 | ADR | CI/CD and preview environments | quality, platform | MVP | M3 | |
+| ADR-005 | ADR | Snapshot prices and catalog when an order is closed | platform, domain | MVP | M4 | |
+| ADR-010 | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | ADR-020 | ADR | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | ADR-021 | ADR | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
 | ADR-022 | ADR | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
@@ -84,10 +86,10 @@ rules) are defined in
 | DR-01 | DR | Bag and per-kg prices, delivery fee | `pricing.md` | MVP | M2 | |
 | DR-02 | DR | Cost-split modes | `cost-split.md` | MVP | M2 | |
 | DR-03 | DR | Rounding and leftover cents | `cost-split.md` | MVP | M2 | |
+| DR-07 | DR | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
 | DR-04 | DR | Subgroups and who pays | `cost-split.md` | MVP | M4 | |
 | DR-05 | DR | Order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
 | DR-06 | DR | Card codes kept across orders | `orders.md` | MVP | M4 | |
-| DR-07 | DR | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
 | DR-08 | DR | What suppliers can see | `permissions.md` | v2 | M5 | |
 | DR-09 | DR | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |
 
@@ -129,17 +131,21 @@ Drafted. See open questions 1 and 2.
 ### ADR-003 — Domain rules as living docs with shared, tested examples 📝
 Drafted. See open question 3.
 
+### ADR-013 — TypeScript monorepo and package manager
+- TypeScript end to end; packages: `web`, `api`, `pricing` (shared schemas).
+- Package manager, still to decide:
+  - **pnpm** (recommended): fast, strict dependency isolation, mature workspaces.
+  - **npm**: nothing extra to install, but slower and looser.
+  - **Yarn v4**: mature workspaces; Plug'n'Play has a learning curve.
+  - **Bun**: very fast, also a runtime; less conservative for production.
+- Pin it with `"packageManager"` in `package.json`.
+- Turborepo or Nx only later, if CI gets slow.
+
 ### ADR-004 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
 - Settle: rounding of per-kg prices that produce fractions of a cent
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
 - The rounding of the split is a domain rule: see DR-03.
-
-### ADR-005 — Snapshot prices and catalog when an order is closed
-- When an order is closed, it keeps a snapshot of the price table and the catalog
-  entries it used. Later changes by the supplier do not affect closed orders.
-- Settle: snapshot on close only, or also when an order is created; how to show
-  "prices changed since you joined" for open orders.
 
 ### ADR-006 — Permission model based on resource grants
 - Generic `grants` table: resource type (order, catalog, price table) ×
@@ -170,38 +176,22 @@ Drafted. See open question 3.
 - Consequences: auth, permissions and live updates are built in the backend;
   standard Postgres and Docker reduce lock-in.
 
+### ADR-011 — Invite links with role, expiry and revocation
+- Invite links are grants tied to a token, with a role and an optional expiry.
+- The owner can revoke them at any time.
+- See open question 4.
+
 ### ADR-009 — Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
 - Runs in the front end (instant preview) and in the backend (authoritative
   total).
 - Unit and property-based tests (fast-check).
 
-### ADR-010 — Short public codes, separate from internal IDs
-- 5-character codes from an alphabet without ambiguous characters
-  (no O/0, I/1/L), separate from internal database IDs.
-- Used in links, share messages and imports.
-- See open question 5 and DR-06.
-
-### ADR-011 — Invite links with role, expiry and revocation
-- Invite links are grants tied to a token, with a role and an optional expiry.
-- The owner can revoke them at any time.
-- See open question 4.
-
 ### ADR-012 — Authentication library: Better Auth
 - Runs inside the backend: email magic link plus Google sign-in; no per-user
   cost or external auth service.
 - Alternatives: Supabase Auth (ties hosting to Supabase), Auth.js, Clerk or
   Auth0 (hosted, cost grows with users).
-
-### ADR-013 — TypeScript monorepo and package manager
-- TypeScript end to end; packages: `web`, `api`, `pricing` (shared schemas).
-- Package manager, still to decide:
-  - **pnpm** (recommended): fast, strict dependency isolation, mature workspaces.
-  - **npm**: nothing extra to install, but slower and looser.
-  - **Yarn v4**: mature workspaces; Plug'n'Play has a learning curve.
-  - **Bun**: very fast, also a runtime; less conservative for production.
-- Pin it with `"packageManager"` in `package.json`.
-- Turborepo or Nx only later, if CI gets slow.
 
 ### ADR-014 — API style
 - REST with an OpenAPI spec generated from Zod schemas, or tRPC for end-to-end
@@ -238,6 +228,18 @@ Drafted. See open question 3.
 - GitHub Actions: lint, type check, tests and build on every PR.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
+
+### ADR-005 — Snapshot prices and catalog when an order is closed
+- When an order is closed, it keeps a snapshot of the price table and the catalog
+  entries it used. Later changes by the supplier do not affect closed orders.
+- Settle: snapshot on close only, or also when an order is created; how to show
+  "prices changed since you joined" for open orders.
+
+### ADR-010 — Short public codes, separate from internal IDs
+- 5-character codes from an alphabet without ambiguous characters
+  (no O/0, I/1/L), separate from internal database IDs.
+- Used in links, share messages and imports.
+- See open question 5 and DR-06.
 
 ### ADR-020 — Observability
 - OpenTelemetry in the backend (vendor-neutral).
@@ -347,6 +349,12 @@ Starting point for the documents in `docs/domain/`.
 - Settle when writing the domain document: ties among only some people (e.g.
   500 g, 500 g and 250 g).
 
+### DR-07 — What each role can do
+- **Owner:** everything, including managing grants.
+- **Editor:** edits the resource and all cards.
+- **Participant:** orders only; edits only their own card and subgroup.
+- **Viewer:** read only.
+
 ### DR-04 — Subgroups and who pays
 - A card has a responsible person and optional members.
 - Each member either pays for themselves (own bill and paid flag) or is charged
@@ -360,12 +368,6 @@ Starting point for the documents in `docs/domain/`.
 
 ### DR-06 — Card codes kept across orders
 - A person keeps their card code across orders. The code format is in ADR-010.
-
-### DR-07 — What each role can do
-- **Owner:** everything, including managing grants.
-- **Editor:** edits the resource and all cards.
-- **Participant:** orders only; edits only their own card and subgroup.
-- **Viewer:** read only.
 
 ### DR-08 — What suppliers can see
 - Suppliers see the consolidated order (coffees, quantities, grind, delivery)
