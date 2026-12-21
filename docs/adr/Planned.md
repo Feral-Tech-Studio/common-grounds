@@ -1,13 +1,14 @@
 # Common Grounds — ADR and domain rule plan
 
 Working notes to resume the architecture work later. Last updated: 2026-12-21.
+Ideas not planned yet are kept in [Backlog.md](../Backlog.md).
 
 ## Where things stand
 
 | Item | State |
 |---|---|
 | ADR-001 — Record architecture decisions | ✅ Written (`accepted`) |
-| ADR-002 — Validate and compile ADRs in CI | 📝 `draft` |
+| ADR-002 — Check ADRs in CI | ✅ Written (`accepted`) |
 | ADR-003 — Domain rules as living docs with shared, tested examples | 📝 `draft` |
 | ADR-004 to ADR-027 | ⏳ Planned, listed below |
 | DR-01 to DR-09 | ⏳ Planned, listed below |
@@ -52,7 +53,7 @@ Sorted by milestone, then by number. The notes below follow the same order.
 | Nº | Type | Title | Areas | Phase | Milestone | State |
 |---|---|---|---|---|---|---|
 | ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
-| ADR-002 | ADR | Validate and compile ADRs in CI | process, quality | MVP | M0 | 📝 Draft |
+| ADR-002 | ADR | Check ADRs in CI | process, quality | MVP | M0 | ✅ Accepted |
 | ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | 📝 Draft |
 | ADR-004 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
 | ADR-005 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
@@ -97,10 +98,9 @@ Sorted by milestone, then by number. The notes below follow the same order.
 
 ### Process
 
-1. **Package manager:** ADR-002 assumes pnpm, but it was never decided. Settle in
-   ADR-004.
-2. **CI validation (ADR-002):** is it worth it for a portfolio project, and in
-   what size?
+1. **Package manager:** never decided. Settle in ADR-004.
+2. **CI validation (ADR-002):** settled on 2026-12-21: one small script, built
+   with the CI setup in M3, without a published site.
 3. **Example coverage (ADR-003):** every rule ID needs an example, but only
    pricing and cost split have example files. Add example files for orders and
    permissions, or require examples only for some documents? ADR-003 stays a
@@ -125,8 +125,9 @@ starting point when writing each ADR.
 ### ADR-001 — Record architecture decisions ✅
 Written.
 
-### ADR-002 — Validate and compile ADRs in CI 📝
-Drafted. See open questions 1 and 2.
+### ADR-002 — Check ADRs in CI ✅
+Accepted on 2026-12-21: checks only, no generated index. The script is built
+with the CI setup (see ADR-017).
 
 ### ADR-003 — Domain rules as living docs with shared, tested examples 📝
 Drafted. See open question 3.
@@ -226,6 +227,8 @@ Drafted. See open question 3.
 
 ### ADR-017 — CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
+- Build and run `adr:check` (ADR-002), plus `domain:check` and the example tests
+  (ADR-003).
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
