@@ -14,7 +14,8 @@ tags: [process, documentation]
  
 Common Grounds is a group coffee ordering tool. It features users, per-resource
 permissions, guest access by link, a supplier role, a backend, CI/CD and
-observability. It will involve more decisions, with longer-lasting consequences.
+observability. It will involve many decisions, some with long-lasting
+consequences.
  
 We need a lightweight, durable way to record significant decisions next to the
 code, readable by anyone browsing the repository and easy to keep up to date.
@@ -26,21 +27,28 @@ short Markdown files kept in the repository and versioned with the code.
  
 ### What counts as significant
  
-A decision gets an ADR when it is hard or costly to reverse, affects the data
-model, security or public behavior, or when a reasonable person could have
-chosen differently. Routine implementation choices do not need one.
+An architecture decision gets an ADR when it is hard or costly to reverse, when
+it affects the data model, security or public interfaces, or when a reasonable
+person could have chosen differently. Routine implementation choices do not need
+one.
+ 
+Business rules, such as prices and how costs are split, do not get an ADR: they
+change with the business, not with the architecture. How the system supports
+them can still be an architecture decision, such as storing amounts in integer
+cents.
  
 ### Location and naming
  
 - ADRs live in `docs/adr/`.
 - File name: `YYYY-MM-DD-NNN-short-title.md`, for example
   `2026-12-20-004-permission-model.md`.
-  - The **date** (the day the ADR was proposed) keeps files in chronological
-    order and avoids clashes between branches.
+  - The **date** (the day the ADR was created) keeps files in chronological
+    order.
   - The **number** (`NNN`) is a short, stable ID for references
     ("see ADR-004") in commits, pull requests, code comments and other ADRs.
 - Numbers are assigned in the order ADRs are created and are **never reused**,
-  even if an ADR is rejected or deprecated.
+  even if an ADR is rejected or deprecated. If two branches take the same number,
+  the one merged later is renumbered before merging.
  
 ### Front matter
  
@@ -51,7 +59,7 @@ Every ADR starts with YAML front matter, so tooling can read it:
 | `id` | `ADR-NNN`, matching the file name |
 | `title` | Short, imperative or descriptive title |
 | `status` | `draft`, `proposed`, `accepted`, `rejected`, `deprecated` or `superseded` |
-| `date` | Date the ADR was proposed (`YYYY-MM-DD`) |
+| `date` | Date the ADR was created (`YYYY-MM-DD`) |
 | `supersedes` | IDs of ADRs this one replaces |
 | `superseded_by` | ID of the ADR that replaced this one, or `null` |
 | `tags` | Free-form labels, such as `domain`, `security`, `infra` |
@@ -70,13 +78,17 @@ A template is kept at `docs/adr/Template.md`.
  
 ### Lifecycle and editing rules
  
-- **Proposed:** the ADR may be edited freely. It is reviewed in the same pull
-  request that implements the decision, when there is one.
+- **Draft:** the ADR is still being written and may have open questions. It is not
+  ready for a decision and may be edited freely.
+- **Proposed:** the ADR is ready for a decision and may be edited freely. It is
+  reviewed in the same pull request that implements the decision, when there is
+  one.
 - **Accepted:** the original text is kept as written. Allowed changes are:
   - fixing typos, formatting and broken links;
   - changing the status and filling `superseded_by`;
   - appending dated entries to the **Updates** section, to add context or
     lessons learned without rewriting the original reasoning.
+- **Rejected:** the ADR was proposed but not adopted. It is kept for its reasoning.
 - **Changing the decision itself** requires a **new ADR** that lists the old one
   in `supersedes`. The old ADR is marked `superseded` and points to the new one.
 - **Deprecated** is used when a decision no longer applies and nothing replaces
@@ -85,7 +97,7 @@ A template is kept at `docs/adr/Template.md`.
 ### Validation and compiled view
  
 Checking ADRs for consistency and generating a compiled index are a separate
-concern, decided in [ADR-002](2026-12-21-002-validate-and-compile-adrs-in-ci.md).
+concern, proposed in [ADR-002](2026-12-21-002-validate-and-compile-adrs-in-ci.md).
  
 ## Alternatives considered
  
@@ -95,10 +107,10 @@ concern, decided in [ADR-002](2026-12-21-002-validate-and-compile-adrs-in-ci.md)
   code, is not reviewed alongside changes, and is not visible to someone who
   only sees the repository.
 - **Strict Nygard-style ADRs** (sequential numbers only, never edited after
-  acceptance). Well known, but sequential-only names clash between parallel
-  branches, and a total ban on edits discourages adding useful context later.
-  The date prefix and the append-only **Updates** section keep the benefits
-  with less friction.
+  acceptance). Well known, but file names do not show when a decision was made,
+  and a total ban on edits discourages adding useful context later. The date
+  prefix and the append-only **Updates** section keep the benefits with less
+  friction.
 - **MADR template only.** More structured (decision drivers, pros and cons per
   option), but heavier than needed for most decisions here. It remains an
   option for decisions with many competing alternatives.
@@ -109,9 +121,10 @@ concern, decided in [ADR-002](2026-12-21-002-validate-and-compile-adrs-in-ci.md)
   the decisions that were later reversed.
 - New contributors, reviewers and readers can understand the architecture
   without reading the whole codebase.
-- The compiled **Current decisions** view gives a one-page summary of the
-  architecture as it stands today.
+- If ADR-002 is accepted, a compiled **Current decisions** view will give a
+  one-page summary of the architecture as it stands today.
 - Writing an ADR adds some effort to significant changes. The template and the
   "significant decision" criteria keep that effort small.
-- Keeping ADRs consistent relies on the checks described in ADR-002.
+- Keeping ADRs consistent relies on review and, if ADR-002 is accepted, on the
+  checks it describes.
  

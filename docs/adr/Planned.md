@@ -28,7 +28,7 @@ rules) are defined in
   `DR-NN` is only an ID for this plan. In the domain documents, rules use their
   own IDs (`P1`, `S1`…).
 - Numbers of ADRs that are not written yet are provisional.
-- Proposed area tags (primary first): `process`, `domain`, `access`,
+- Suggested area tags (free-form, primary first): `process`, `domain`, `access`,
   `platform`, `quality`, `privacy`, `security`, `cost`, `ux`.
 
 ## Milestones
@@ -95,38 +95,25 @@ rules) are defined in
 
 ### Process
 
-1. **Numbering:** keep the meta ADR as `ADR-001`, or start at `ADR-000`? If
-   `000`, every ADR number drops by one.
-2. **File naming:** ADR-001 says the date in `YYYY-MM-DD-NNN-short-title.md`
-   "avoids clashes between branches". That is only partly true: two branches can
-   still pick the same number. Options: soften the wording, switch to number only
-   (`NNN-short-title.md`), or date only (Log4brains default).
-3. **Allowed tags:** ADR-001 still describes `tags` as free-form. Proposal: a
-   fixed list where the first tag is the primary area, validated by ADR-002's
-   checks.
-4. **Package manager:** ADR-002 assumes pnpm, but it was never decided. Settle in
+1. **Package manager:** ADR-002 assumes pnpm, but it was never decided. Settle in
    ADR-013.
-5. **CI validation (ADR-002):** is it worth it for a portfolio project, and in
+2. **CI validation (ADR-002):** is it worth it for a portfolio project, and in
    what size?
-6. **Example coverage (ADR-003):** every rule ID needs an example, but only
+3. **Example coverage (ADR-003):** every rule ID needs an example, but only
    pricing and cost split have example files. Add example files for orders and
    permissions, or require examples only for some documents? ADR-003 stays a
    draft until this is settled.
-7. **Significance test (ADR-001):** "affects public behavior" also describes
-   domain rules. Add an exception that points to ADR-003?
-8. **Status meanings (ADR-001):** `draft` and `rejected` are allowed statuses, but
-   the lifecycle section does not say when to use them.
 
 ### Design
 
-9. **Revoking an invite link:** do guests who already joined lose access? This
+4. **Revoking an invite link:** do guests who already joined lose access? This
    decides whether the grant belongs to the link or to the guest. Settle ADR-006,
    ADR-007 and ADR-011 together.
-10. **Card codes:** they are short, appear in links and persist across orders.
-    Should ADR-010 state that a code only identifies and never grants access?
-11. **Phase of backups and rate limiting:** both are planned for v2 (ADR-026 and
-    ADR-024), but the MVP already has real orders and public links. Move backups
-    and the rate limiting of login and invite links to the MVP?
+5. **Card codes:** they are short, appear in links and persist across orders.
+   Should ADR-010 state that a code only identifies and never grants access?
+6. **Phase of backups and rate limiting:** both are planned for v2 (ADR-026 and
+   ADR-024), but the MVP already has real orders and public links. Move backups
+   and the rate limiting of login and invite links to the MVP?
 
 ## Notes per ADR
 
@@ -134,13 +121,13 @@ Proposed decision, main alternatives and points to settle. Use these as the
 starting point when writing each ADR.
 
 ### ADR-001 — Record architecture decisions ✅
-Written. See open questions 1, 2, 3, 7 and 8.
+Written.
 
 ### ADR-002 — Validate and compile ADRs in CI 📝
-Drafted. See open questions 3, 4 and 5.
+Drafted. See open questions 1 and 2.
 
 ### ADR-003 — Domain rules as living docs with shared, tested examples 📝
-Drafted. See open question 6.
+Drafted. See open question 3.
 
 ### ADR-004 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
@@ -163,7 +150,7 @@ Drafted. See open question 6.
 - Authorization is always enforced in the API; the front end only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
   resource type; external authorization service (overkill here).
-- See open question 9.
+- See open question 4.
 
 ### ADR-007 — Identity of guests who join by link
 - A guest opens an invite link, enters a name and gets a lightweight guest
@@ -172,7 +159,7 @@ Drafted. See open question 6.
 - Example: a participant's relative gets a link and places their own order, or the
   participant orders for them inside their subgroup.
 - Settle: whether some links require email; how a guest session is kept
-  (cookie lifetime, recovery). See open question 9.
+  (cookie lifetime, recovery). See open question 4.
 
 ### ADR-008 — Host on Railway with Postgres
 - Railway Hobby (~US$ 5/month, fee counts toward usage): API, front end and
@@ -193,12 +180,12 @@ Drafted. See open question 6.
 - 5-character codes from an alphabet without ambiguous characters
   (no O/0, I/1/L), separate from internal database IDs.
 - Used in links, share messages and imports.
-- See open question 10 and DR-06.
+- See open question 5 and DR-06.
 
 ### ADR-011 — Invite links with role, expiry and revocation
 - Invite links are grants tied to a token, with a role and an optional expiry.
 - The owner can revoke them at any time.
-- See open question 9.
+- See open question 4.
 
 ### ADR-012 — Authentication library: Better Auth
 - Runs inside the backend: email magic link plus Google sign-in; no per-user
@@ -279,7 +266,7 @@ Drafted. See open question 6.
 - `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for
   rate limiting (login and invite links).
 - Add Redis only when there is a concrete need, recorded in a new ADR.
-- See open question 11.
+- See open question 6.
 
 ### ADR-025 — Pix with key and QR code
 - Generate the Pix "copia e cola" payload and QR code in the front end; no bank
@@ -289,7 +276,7 @@ Drafted. See open question 6.
 ### ADR-026 — Backups and restore testing
 - Automatic Postgres backups and a documented restore test, repeated
   periodically.
-- See open question 11.
+- See open question 6.
 
 ### ADR-027 — Live updates
 - Start with polling (every 10–20 s). Later, Server-Sent Events: writes stay on
