@@ -12,7 +12,7 @@ Working notes to resume the architecture work later. Last updated: 2026-12-21.
 | ADR-004 to ADR-027 | ⏳ Planned, listed below |
 | DR-01 to DR-09 | ⏳ Planned, listed below |
 
-**Next to write:** ADR-013 (TypeScript monorepo and package manager), because
+**Next to write:** ADR-004 (TypeScript monorepo and package manager), because
 the scripts in ADR-002 and ADR-003 depend on it. Then the M2 decisions.
 
 ## Conventions
@@ -54,22 +54,22 @@ Sorted by milestone, then by number. The notes below follow the same order.
 | ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
 | ADR-002 | ADR | Validate and compile ADRs in CI | process, quality | MVP | M0 | 📝 Draft |
 | ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | 📝 Draft |
-| ADR-013 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
-| ADR-004 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
+| ADR-004 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
+| ADR-005 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
 | ADR-006 | ADR | Permission model based on resource grants | access, platform | MVP | M2 | |
 | ADR-007 | ADR | Identity of guests who join by link | access, domain | MVP | M2 | |
 | ADR-008 | ADR | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
-| ADR-011 | ADR | Invite links with role, expiry and revocation | access | MVP | M2 | |
-| ADR-009 | ADR | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
-| ADR-012 | ADR | Authentication library: Better Auth | access, platform | MVP | M3 | |
-| ADR-014 | ADR | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
-| ADR-015 | ADR | ORM and migrations: Drizzle | platform | MVP | M3 | |
-| ADR-016 | ADR | Front end as a PWA (React + Vite) | platform, ux | MVP | M3 | |
-| ADR-017 | ADR | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
-| ADR-018 | ADR | Testing strategy | quality, access | MVP | M3 | |
-| ADR-019 | ADR | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| ADR-005 | ADR | Snapshot prices and catalog when an order is closed | platform, domain | MVP | M4 | |
-| ADR-010 | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
+| ADR-009 | ADR | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| ADR-010 | ADR | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
+| ADR-011 | ADR | Authentication library: Better Auth | access, platform | MVP | M3 | |
+| ADR-012 | ADR | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
+| ADR-013 | ADR | ORM and migrations: Drizzle | platform | MVP | M3 | |
+| ADR-014 | ADR | Front end as a PWA (React + Vite) | platform, ux | MVP | M3 | |
+| ADR-015 | ADR | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
+| ADR-016 | ADR | Testing strategy | quality, access | MVP | M3 | |
+| ADR-017 | ADR | CI/CD and preview environments | quality, platform | MVP | M3 | |
+| ADR-018 | ADR | Snapshot prices and catalog when an order is closed | platform, domain | MVP | M4 | |
+| ADR-019 | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | ADR-020 | ADR | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | ADR-021 | ADR | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
 | ADR-022 | ADR | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
@@ -98,7 +98,7 @@ Sorted by milestone, then by number. The notes below follow the same order.
 ### Process
 
 1. **Package manager:** ADR-002 assumes pnpm, but it was never decided. Settle in
-   ADR-013.
+   ADR-004.
 2. **CI validation (ADR-002):** is it worth it for a portfolio project, and in
    what size?
 3. **Example coverage (ADR-003):** every rule ID needs an example, but only
@@ -110,9 +110,9 @@ Sorted by milestone, then by number. The notes below follow the same order.
 
 4. **Revoking an invite link:** do guests who already joined lose access? This
    decides whether the grant belongs to the link or to the guest. Settle ADR-006,
-   ADR-007 and ADR-011 together.
+   ADR-007 and ADR-009 together.
 5. **Card codes:** they are short, appear in links and persist across orders.
-   Should ADR-010 state that a code only identifies and never grants access?
+   Should ADR-019 state that a code only identifies and never grants access?
 6. **Phase of backups and rate limiting:** both are planned for v2 (ADR-026 and
    ADR-024), but the MVP already has real orders and public links. Move backups
    and the rate limiting of login and invite links to the MVP?
@@ -131,7 +131,7 @@ Drafted. See open questions 1 and 2.
 ### ADR-003 — Domain rules as living docs with shared, tested examples 📝
 Drafted. See open question 3.
 
-### ADR-013 — TypeScript monorepo and package manager
+### ADR-004 — TypeScript monorepo and package manager
 - TypeScript end to end; packages: `web`, `api`, `pricing` (shared schemas).
 - Package manager, still to decide:
   - **pnpm** (recommended): fast, strict dependency isolation, mature workspaces.
@@ -141,7 +141,7 @@ Drafted. See open question 3.
 - Pin it with `"packageManager"` in `package.json`.
 - Turborepo or Nx only later, if CI gets slow.
 
-### ADR-004 — Money in integer cents
+### ADR-005 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
 - Settle: rounding of per-kg prices that produce fractions of a cent
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
@@ -176,33 +176,33 @@ Drafted. See open question 3.
 - Consequences: auth, permissions and live updates are built in the backend;
   standard Postgres and Docker reduce lock-in.
 
-### ADR-011 — Invite links with role, expiry and revocation
+### ADR-009 — Invite links with role, expiry and revocation
 - Invite links are grants tied to a token, with a role and an optional expiry.
 - The owner can revoke them at any time.
 - See open question 4.
 
-### ADR-009 — Pricing engine as an isolated package
+### ADR-010 — Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
 - Runs in the front end (instant preview) and in the backend (authoritative
   total).
 - Unit and property-based tests (fast-check).
 
-### ADR-012 — Authentication library: Better Auth
+### ADR-011 — Authentication library: Better Auth
 - Runs inside the backend: email magic link plus Google sign-in; no per-user
   cost or external auth service.
 - Alternatives: Supabase Auth (ties hosting to Supabase), Auth.js, Clerk or
   Auth0 (hosted, cost grows with users).
 
-### ADR-014 — API style
+### ADR-012 — API style
 - REST with an OpenAPI spec generated from Zod schemas, or tRPC for end-to-end
   types. Record which one and why.
 - Backend framework: Hono (or Fastify) on Node.
 
-### ADR-015 — ORM and migrations: Drizzle
+### ADR-013 — ORM and migrations: Drizzle
 - Typed queries, migrations versioned in the repository and run on deploy.
 - Alternatives: Prisma, Kysely, raw SQL.
 
-### ADR-016 — Front end as a PWA
+### ADR-014 — Front end as a PWA
 - React + Vite with TanStack Router and TanStack Query; installable on phones,
   read-only offline.
 - Simplified flows by role: participant (link → name → pick coffees → confirm →
@@ -210,32 +210,32 @@ Drafted. See open question 3.
   received orders).
 - Alternative: SvelteKit.
 
-### ADR-017 — Code style and tooling
+### ADR-015 — Code style and tooling
 - ESLint + Prettier (or Biome), EditorConfig, format on save; the same checks
   run in CI.
 - `.vscode/extensions.json` and `.vscode/settings.json` committed as
   recommendations (VS Code is the chosen editor, but editors are a personal
   choice and not an ADR).
 
-### ADR-018 — Testing strategy
+### ADR-016 — Testing strategy
 - Unit and property-based tests on the pricing engine (Vitest, fast-check).
 - Integration tests against a real Postgres (Testcontainers), including a
   permission matrix: every role × every action → allowed or denied.
 - E2E with Playwright on the main flows (guest joins by link, organizer closes
   an order).
 
-### ADR-019 — CI/CD and preview environments
+### ADR-017 — CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
-### ADR-005 — Snapshot prices and catalog when an order is closed
+### ADR-018 — Snapshot prices and catalog when an order is closed
 - When an order is closed, it keeps a snapshot of the price table and the catalog
   entries it used. Later changes by the supplier do not affect closed orders.
 - Settle: snapshot on close only, or also when an order is created; how to show
   "prices changed since you joined" for open orders.
 
-### ADR-010 — Short public codes, separate from internal IDs
+### ADR-019 — Short public codes, separate from internal IDs
 - 5-character codes from an alphabet without ambiguous characters
   (no O/0, I/1/L), separate from internal database IDs.
 - Used in links, share messages and imports.
@@ -363,11 +363,11 @@ Starting point for the documents in `docs/domain/`.
 ### DR-05 — Order lifecycle
 - Grind per line: whole bean or ground; the same coffee can appear on two lines.
 - Orders are open or closed; closed orders are locked except for paid flags and
-  keep the prices they were closed with (ADR-005).
+  keep the prices they were closed with (ADR-018).
 - Orders can be duplicated; a new order keeps the people and their codes.
 
 ### DR-06 — Card codes kept across orders
-- A person keeps their card code across orders. The code format is in ADR-010.
+- A person keeps their card code across orders. The code format is in ADR-019.
 
 ### DR-08 — What suppliers can see
 - Suppliers see the consolidated order (coffees, quantities, grind, delivery)
@@ -381,7 +381,7 @@ Starting point for the documents in `docs/domain/`.
 | Layer | Choice |
 |---|---|
 | Language | TypeScript |
-| Monorepo | pnpm workspaces (to be confirmed in ADR-013) |
+| Monorepo | pnpm workspaces (to be confirmed in ADR-004) |
 | Front end | React + Vite PWA, TanStack Router/Query |
 | Backend | Hono (or Fastify) on Node |
 | Database | Postgres on Railway + Drizzle |
