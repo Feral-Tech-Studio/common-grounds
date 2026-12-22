@@ -58,9 +58,11 @@ Leave out any section with nothing to say.
   an assumption they have not confirmed.
 - **Alternatives considered** — options rejected or still in play, and why.
 - **Corrections** — what was wrong, what is right, and how to avoid repeating it.
-- **Open questions** — what is waiting for the user, with the options and any
-  recommendation.
-- **To do** — remaining work, in order.
+- **Open questions** — what is waiting for the user and blocks the current work,
+  with the options and any recommendation. Checkbox list.
+- **Postponed** — topics raised but set aside because they are unrelated or only
+  loosely related to the current work, to be picked up later. Checkbox list.
+- **To do** — remaining work, in order. Checkbox list.
 - **Working agreements** — how the user wants to work.
 - **Pitfalls** — things that failed or were surprising.
 - **Done in this session** — what was completed. Not carried over to the next file.
@@ -70,6 +72,10 @@ would save a future session time, such as key files, useful commands, external
 constraints or terminology.
 
 ## Rules
+
+- In checkbox lists, write open items as `- [ ]` and tick them `- [x]` when they
+  are done or answered. Ticked items are not carried over to the next file; a
+  decision they produced goes to Decisions.
 
 - Link to the file that holds the detail (an ADR, a domain document, code)
   instead of copying it. If the two disagree, that file wins.
