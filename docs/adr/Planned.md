@@ -15,7 +15,7 @@ Ideas not planned yet are kept in [Backlog.md](../Backlog.md).
 | DR-01 to DR-09 | ⏳ Planned, listed below |
 
 **Next:** settle the application's shape to accept ADR-004 (separate front end
-and API, or not), and build `adr:check` (ADR-002). Then the M2 decisions. The
+and API, or not). Then the M2 decisions. The
 ADR-003 scripts come with the first domain document.
 
 ## Conventions
@@ -130,8 +130,8 @@ starting point when writing each ADR.
 Written.
 
 ### ADR-002 — Check ADRs in CI ✅
-Accepted on 2026-12-21: checks only, no generated index. The script is built
-right after ADR-004 and run locally until CI exists (see ADR-017).
+Accepted on 2026-12-21: checks only, no generated index. The script was built
+on 2026-12-22 (`pnpm adr:check`) and runs locally until CI exists (see ADR-017).
 
 ### ADR-003 — Domain rules as living docs with shared, tested examples ✅
 Accepted on 2026-12-21 after review: rule IDs in front matter, never reused;
