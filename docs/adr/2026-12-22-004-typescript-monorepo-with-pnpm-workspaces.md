@@ -1,7 +1,7 @@
 ---
 id: ADR-004
 title: TypeScript monorepo with pnpm workspaces
-status: proposed
+status: accepted
 date: 2026-12-22
 supersedes: []
 superseded_by: null
@@ -20,7 +20,13 @@ It also needs repository tooling: the `adr:check` script from
 [ADR-003](2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md).
 They need a YAML parser and therefore a package setup.
 
-There is one developer, the project is small and it doubles as a portfolio.
+Users can own a shared order, take part in one, be invited to one or be
+roasters. Besides the web, a mobile app and roaster integrations are possible
+later. Public pages, such as a roaster's catalog, may later need to be found
+by search engines.
+
+There is one developer, the project is small and it doubles as a portfolio
+with real users.
 The layout should keep the pricing engine free of I/O and shareable without
 publishing it, and should cost little to run.
 
@@ -28,6 +34,20 @@ The rest of the stack (framework, ORM, authentication, front end, tests) is
 decided in its own ADRs, ADR-010 to ADR-016.
 
 ## Decision
+
+### Application shape
+
+- The application is a **web client** (`apps/web`) and an **HTTP API**
+  (`apps/api`). The API is the only way to read and change data, for the web
+  client and for any later client, such as a mobile app or roaster
+  integrations.
+- The web client starts as an installable single-page PWA, without server
+  rendering. Rendering some routes on the server or at build time, such as a
+  public catalog, can be switched on later:
+  - the front end framework (ADR-014) must support it per route;
+  - the code is written with it in mind: pages load their data per route
+    through the API and use browser-only APIs only where they run in the
+    browser.
 
 ### Language and runtime
 
@@ -70,6 +90,13 @@ decided in its own ADRs, ADR-010 to ADR-016.
 
 ## Alternatives considered
 
+- **One full-stack app** (for example Next.js), with pages and server code
+  together. Fewer pieces at first, but a mobile app or roaster integrations
+  would still need an API, and the main paths would use internal server
+  functions instead of one documented contract.
+- **Server rendering from the start.** Not needed while no public page has to
+  be found by search engines; it would make the web client a server to run
+  from day one.
 - **Separate repositories** for front end, backend and pricing. Clear
   boundaries, but sharing the pricing engine would mean publishing it, and one
   change would span several pull requests.
@@ -114,13 +141,10 @@ decided in its own ADRs, ADR-010 to ADR-016.
   Docker images need the workspace to install; `pnpm deploy` produces a
   trimmed folder per app. The details belong to hosting (ADR-008) and CI/CD
   (ADR-017).
+- Every client follows the same rules, because the API is the only way to the
+  data.
+- Switching on server rendering later turns the web client into a running
+  service instead of static files, which hosting (ADR-008) must allow for.
 - Running TypeScript directly in Node rules out `enum` and similar syntax.
 - Without a task runner, scripts run in every package each time; acceptable
   while the repository is small.
-
-## Open questions
-
-Removed before the ADR is accepted.
-
-- The layout assumes a separate front end and API. State that shape here, or
-  keep the layout neutral and decide it with the frameworks (ADR-012, ADR-014).

@@ -10,12 +10,11 @@ Ideas not planned yet are kept in [Backlog.md](../Backlog.md).
 | ADR-001 — Record architecture decisions | ✅ Written (`accepted`) |
 | ADR-002 — Check ADRs in CI | ✅ Written (`accepted`) |
 | ADR-003 — Domain rules as living docs with shared, tested examples | ✅ Written (`accepted`) |
-| ADR-004 — TypeScript monorepo with pnpm workspaces | 📝 Written (`proposed`) |
+| ADR-004 — TypeScript monorepo with pnpm workspaces | ✅ Written (`accepted`) |
 | ADR-005 to ADR-027 | ⏳ Planned, listed below |
 | DR-01 to DR-09 | ⏳ Planned, listed below |
 
-**Next:** settle the application's shape to accept ADR-004 (separate front end
-and API, or not). Then the M2 decisions. The
+**Next:** the M2 decisions. The
 ADR-003 scripts come with the first domain document.
 
 ## Conventions
@@ -57,7 +56,7 @@ Sorted by milestone, then by number. The notes below follow the same order.
 | ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
 | ADR-002 | ADR | Check ADRs in CI | process, quality | MVP | M0 | ✅ Accepted |
 | ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
-| ADR-004 | ADR | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | 📝 Proposed |
+| ADR-004 | ADR | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
 | ADR-005 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
 | ADR-006 | ADR | Permission model based on resource grants | access, platform | MVP | M2 | |
 | ADR-007 | ADR | Identity of guests who join by link | access, domain | MVP | M2 | |
@@ -138,12 +137,12 @@ Accepted on 2026-12-21 after review: rule IDs in front matter, never reused;
 coverage only for documents with an examples file; one generated table per rule;
 scripts built with the first domain document and run locally until CI exists.
 
-### ADR-004 — TypeScript monorepo with pnpm workspaces 📝
-Proposed on 2026-12-22: TypeScript and ES modules on Node.js 26, installed with
-mise; pnpm workspaces, pnpm version only in `packageManager`; layout
-`apps/web`, `apps/api`, `packages/pricing`, `scripts/`. Open before acceptance:
-whether it states a separate front end and API, or leaves the shape to
-ADR-012 and ADR-014.
+### ADR-004 — TypeScript monorepo with pnpm workspaces ✅
+Accepted on 2026-12-22: a web client and an HTTP API, the API the only way to
+the data; the web client a single-page PWA, with server rendering per route
+possible later (ADR-014 must allow it). TypeScript and ES modules on Node.js
+26, installed with mise; pnpm workspaces, pnpm version only in
+`packageManager`.
 
 ### ADR-005 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
@@ -207,12 +206,15 @@ ADR-012 and ADR-014.
 - Alternatives: Prisma, Kysely, raw SQL.
 
 ### ADR-014 — Front end as a PWA
-- React + Vite with TanStack Router and TanStack Query; installable on phones,
-  read-only offline.
+- Single-page PWA at first; installable on phones, read-only offline.
+- Must allow server or build-time rendering per route later, such as a public
+  catalog (ADR-004). Candidates: React Router in framework mode (mature),
+  TanStack Start (typed routes, fits TanStack Query, younger), SvelteKit.
+  React keeps the path to React Native for a mobile app. Plain React + Vite is
+  out: no per-route server rendering without another tool.
 - Simplified flows by role: participant (link → name → pick coffees → confirm →
   amount and Pix QR code), organizer (dashboard), supplier (catalog, prices,
   received orders).
-- Alternative: SvelteKit.
 
 ### ADR-015 — Code style and tooling
 - ESLint + Prettier (or Biome), EditorConfig, format on save; the same checks
@@ -393,7 +395,7 @@ Starting point for the documents in `docs/domain/`.
 | Language | TypeScript, ES modules |
 | Runtime | Node.js 26 (Active LTS), installed with mise |
 | Monorepo | pnpm 12 workspaces (ADR-004) |
-| Front end | React + Vite PWA, TanStack Router/Query |
+| Front end | PWA, per-route server rendering possible later: React Router framework mode or TanStack Start (ADR-014) |
 | Backend | Hono (or Fastify) on Node |
 | Database | Postgres on Railway + Drizzle |
 | Auth | Better Auth (magic link + Google, guest accounts) |
