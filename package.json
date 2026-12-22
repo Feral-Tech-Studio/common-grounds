@@ -1,0 +1,6 @@
+{
+  "name": "common-grounds",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1"
+}

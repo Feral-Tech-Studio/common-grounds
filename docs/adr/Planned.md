@@ -10,11 +10,13 @@ Ideas not planned yet are kept in [Backlog.md](../Backlog.md).
 | ADR-001 — Record architecture decisions | ✅ Written (`accepted`) |
 | ADR-002 — Check ADRs in CI | ✅ Written (`accepted`) |
 | ADR-003 — Domain rules as living docs with shared, tested examples | ✅ Written (`accepted`) |
-| ADR-004 to ADR-027 | ⏳ Planned, listed below |
+| ADR-004 — TypeScript monorepo with pnpm workspaces | 📝 Written (`proposed`) |
+| ADR-005 to ADR-027 | ⏳ Planned, listed below |
 | DR-01 to DR-09 | ⏳ Planned, listed below |
 
-**Next to write:** ADR-004 (TypeScript monorepo and package manager), because
-the scripts in ADR-002 and ADR-003 depend on it. Then the M2 decisions.
+**Next:** settle the application's shape to accept ADR-004 (separate front end
+and API, or not), and build `adr:check` (ADR-002). Then the M2 decisions. The
+ADR-003 scripts come with the first domain document.
 
 ## Conventions
 
@@ -55,7 +57,7 @@ Sorted by milestone, then by number. The notes below follow the same order.
 | ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
 | ADR-002 | ADR | Check ADRs in CI | process, quality | MVP | M0 | ✅ Accepted |
 | ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
-| ADR-004 | ADR | TypeScript monorepo and package manager | platform | MVP | M1 | |
+| ADR-004 | ADR | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | 📝 Proposed |
 | ADR-005 | ADR | Money in integer cents | platform, domain | MVP | M2 | |
 | ADR-006 | ADR | Permission model based on resource grants | access, platform | MVP | M2 | |
 | ADR-007 | ADR | Identity of guests who join by link | access, domain | MVP | M2 | |
@@ -98,10 +100,12 @@ Sorted by milestone, then by number. The notes below follow the same order.
 
 ### Process
 
-1. **Package manager:** never decided. Settle in ADR-004.
+1. **Package manager:** settled on 2026-12-22 in ADR-004: pnpm, installed with
+   mise.
 2. **CI validation (ADR-002):** settled on 2026-12-21: one small script, without a
    published site. Built right after ADR-004, without waiting for CI (changed
-   on 2026-12-22).
+   on 2026-12-22). The ADR-003 scripts are built with the first domain document
+   (decided on 2026-12-22).
 3. **Example coverage (ADR-003):** settled on 2026-12-21: coverage applies only
    to documents with an examples file (pricing, cost split, permissions). Rule
    IDs are listed in each domain document's front matter.
@@ -132,17 +136,14 @@ right after ADR-004 and run locally until CI exists (see ADR-017).
 ### ADR-003 — Domain rules as living docs with shared, tested examples ✅
 Accepted on 2026-12-21 after review: rule IDs in front matter, never reused;
 coverage only for documents with an examples file; one generated table per rule;
-scripts built right after ADR-004 and run locally until CI exists.
+scripts built with the first domain document and run locally until CI exists.
 
-### ADR-004 — TypeScript monorepo and package manager
-- TypeScript end to end; packages: `web`, `api`, `pricing` (shared schemas).
-- Package manager, still to decide:
-  - **pnpm** (recommended): fast, strict dependency isolation, mature workspaces.
-  - **npm**: nothing extra to install, but slower and looser.
-  - **Yarn v4**: mature workspaces; Plug'n'Play has a learning curve.
-  - **Bun**: very fast, also a runtime; less conservative for production.
-- Pin it with `"packageManager"` in `package.json`.
-- Turborepo or Nx only later, if CI gets slow.
+### ADR-004 — TypeScript monorepo with pnpm workspaces 📝
+Proposed on 2026-12-22: TypeScript and ES modules on Node.js 26, installed with
+mise; pnpm workspaces, pnpm version only in `packageManager`; layout
+`apps/web`, `apps/api`, `packages/pricing`, `scripts/`. Open before acceptance:
+whether it states a separate front end and API, or leaves the shape to
+ADR-012 and ADR-014.
 
 ### ADR-005 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
@@ -233,7 +234,8 @@ scripts built right after ADR-004 and run locally until CI exists.
 ### ADR-017 — CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
 - Run `adr:check` (ADR-002), plus `domain:check` and the example tests
-  (ADR-003), built earlier, after ADR-004.
+  (ADR-003), built earlier: `adr:check` after ADR-004, the domain scripts with
+  the first domain document.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
@@ -388,8 +390,9 @@ Starting point for the documents in `docs/domain/`.
 
 | Layer | Choice |
 |---|---|
-| Language | TypeScript |
-| Monorepo | pnpm workspaces (to be confirmed in ADR-004) |
+| Language | TypeScript, ES modules |
+| Runtime | Node.js 26 (Active LTS), installed with mise |
+| Monorepo | pnpm 12 workspaces (ADR-004) |
 | Front end | React + Vite PWA, TanStack Router/Query |
 | Backend | Hono (or Fastify) on Node |
 | Database | Postgres on Railway + Drizzle |

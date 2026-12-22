@@ -145,9 +145,10 @@ New documents and example files are added as the domain grows.
 
 ### When this is built
 
-The scripts are built right after ADR-004 sets up the package manager, because
-they need a YAML parser. They do not need CI: until it exists, they are run
-locally.
+The scripts are built with the first domain document, so they are tested
+against a real document and not only made-up files. They need the package
+setup from ADR-004 for the YAML parser, but not CI: until CI exists, they are
+run locally.
 
 ### Changing a rule
 
@@ -210,3 +211,6 @@ A change to a business rule updates, in the same pull request:
 
 - 2026-12-22 — The scripts are built right after ADR-004 instead of as soon as
   there is a first rule, because they need a package setup for the YAML parser.
+- 2026-12-22 — The scripts are built with the first domain document instead of
+  right after ADR-004: before a document exists, they could only be tested
+  against made-up files, and its format may still change.

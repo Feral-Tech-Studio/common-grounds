@@ -1,2 +1,5 @@
 # Session notes stay local
 .claude/sessions/
+
+# Dependencies
+node_modules/
