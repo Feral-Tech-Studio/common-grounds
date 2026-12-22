@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
-import { checkAdrs } from "./adr-check.ts";
+import { checkAdrResults, checkAdrs, formatResults, summarize } from "./adr-check.ts";
 
 const dirs: string[] = [];
 after(() => {
@@ -37,11 +37,15 @@ function adr(fields: Fields = {}, omit: string[] = []): string {
   return `---\n${lines.join("\n")}\n---\n\n# Body\n`;
 }
 
-function check(files: Record<string, string>): string[] {
+function write(files: Record<string, string>): string {
   const dir = mkdtempSync(join(tmpdir(), "adr-check-"));
   dirs.push(dir);
   for (const [name, content] of Object.entries(files)) writeFileSync(join(dir, name), content);
-  return checkAdrs(dir);
+  return dir;
+}
+
+function check(files: Record<string, string>): string[] {
+  return checkAdrs(write(files));
 }
 
 function expectOne(files: Record<string, string>, fragment: string) {
@@ -169,5 +173,52 @@ describe("adr:check", () => {
       }),
       [],
     );
+  });
+});
+
+describe("adr:check output", () => {
+  test("one result per ADR with date, number, title and its own errors", () => {
+    const results = checkAdrResults(
+      write({
+        [FILE]: adr(),
+        "2026-12-22-002-new.md": adr({ id: "ADR-002", date: "2026-12-22", status: "done", title: "New one" }),
+        "Template.md": adr({ id: "ADR-NNN" }),
+      }),
+    );
+    assert.deepEqual(
+      results.map(({ date, number, title, errors }) => ({ date, number, title, errors: errors.length })),
+      [
+        { date: "2026-12-21", number: "ADR-001", title: "A decision", errors: 0 },
+        { date: "2026-12-22", number: "ADR-002", title: "New one", errors: 1 },
+      ],
+    );
+  });
+
+  test("falls back to the file name when there is no title", () => {
+    const [result] = checkAdrResults(write({ [FILE]: "# No front matter\n" }));
+    assert.equal(result.title, FILE);
+  });
+
+  test("a passing ADR is one line; a failing one lists its file and problems", () => {
+    const lines = formatResults([
+      { file: FILE, date: "2026-12-21", number: "ADR-001", title: "A decision", errors: [] },
+      { file: "2026-12-22-002-new.md", date: "2026-12-22", number: "ADR-002", title: "New", errors: ["status bad"] },
+    ]);
+    assert.deepEqual(lines, [
+      "  ✓ 2026-12-21    ADR-001    A decision",
+      "  ✗ 2026-12-22    ADR-002    New",
+      "      2026-12-22-002-new.md",
+      "      status bad",
+    ]);
+  });
+
+  test("the closing sentence counts passing and failing ADRs", () => {
+    const ok = { file: FILE, date: "2026-12-21", number: "ADR-001", title: "A", errors: [] };
+    const bad = { ...ok, errors: ["x", "y"] };
+    assert.equal(summarize([], "d"), "  No ADRs found in d.");
+    assert.equal(summarize([ok], "d"), "  The only ADR in d passes every check.");
+    assert.equal(summarize([ok, ok], "d"), "  All 2 ADRs in d pass every check.");
+    assert.equal(summarize([ok, bad], "d"), "  1 of 2 ADRs in d has problems (2 problems in total).");
+    assert.equal(summarize([bad, bad], "d"), "  2 of 2 ADRs in d have problems (4 problems in total).");
   });
 });

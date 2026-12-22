@@ -3,6 +3,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { styleText } from "node:util";
 import { parse } from "yaml";
 
 const ADR_FILE = /^(\d{4}-\d{2}-\d{2})-(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
@@ -16,6 +17,18 @@ interface Adr {
   status: string;
   supersedes: string[];
   supersededBy: string | null;
+}
+
+/** The outcome for one ADR file: what to show for it and what is wrong with it. */
+export interface AdrResult {
+  file: string;
+  /** From the file name; null when the file name does not match. */
+  date: string | null;
+  /** ADR-NNN from the file name, else the id in the front matter. */
+  number: string;
+  /** From the front matter; the file name when there is no usable title. */
+  title: string;
+  errors: string[];
 }
 
 type FrontMatter = Record<string, unknown>;
@@ -40,8 +53,15 @@ function isValidDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-export function checkAdrs(dir: string): string[] {
-  const errors: string[] = [];
+function titleOf(fm: FrontMatter | string, file: string): string {
+  if (typeof fm !== "string" && typeof fm.title === "string" && fm.title.trim() !== "") return fm.title.trim();
+  return file;
+}
+
+/** Checks every ADR in dir and returns one result per ADR file, sorted by file name. */
+export function checkAdrResults(dir: string): AdrResult[] {
+  const results: AdrResult[] = [];
+  const resultOf = new Map<string, AdrResult>();
   const adrs: Adr[] = [];
   const files = readdirSync(dir).filter((name) => name.endsWith(".md")).sort();
 
@@ -52,17 +72,33 @@ export function checkAdrs(dir: string): string[] {
 
     if (!nameMatch) {
       if (typeof fm !== "string" && typeof fm.id === "string" && ADR_ID.test(fm.id)) {
-        errors.push(`${file}: has id ${fm.id} but the file name does not match YYYY-MM-DD-NNN-short-title.md`);
+        results.push({
+          file,
+          date: null,
+          number: fm.id,
+          title: titleOf(fm, file),
+          errors: [`has id ${fm.id} but the file name does not match YYYY-MM-DD-NNN-short-title.md`],
+        });
       }
       continue;
     }
 
+    const result: AdrResult = {
+      file,
+      date: nameMatch[1],
+      number: `ADR-${nameMatch[2]}`,
+      title: titleOf(fm, file),
+      errors: [],
+    };
+    results.push(result);
+    resultOf.set(file, result);
+
     if (typeof fm === "string") {
-      errors.push(`${file}: ${fm}`);
+      result.errors.push(fm);
       continue;
     }
 
-    const fail = (message: string) => errors.push(`${file}: ${message}`);
+    const fail = (message: string) => result.errors.push(message);
     const missing = REQUIRED.filter((field) => !(field in fm));
     if (missing.length > 0) {
       fail(`missing field(s): ${missing.join(", ")}`);
@@ -107,12 +143,12 @@ export function checkAdrs(dir: string): string[] {
   const byId = new Map<string, Adr>();
   for (const adr of adrs) {
     const other = byId.get(adr.id);
-    if (other) errors.push(`${adr.file}: number ${adr.id} is also used by ${other.file}`);
+    if (other) resultOf.get(adr.file)?.errors.push(`number ${adr.id} is also used by ${other.file}`);
     else byId.set(adr.id, adr);
   }
 
   for (const adr of adrs) {
-    const fail = (message: string) => errors.push(`${adr.file}: ${message}`);
+    const fail = (message: string) => resultOf.get(adr.file)?.errors.push(message);
     for (const ref of adr.supersedes) {
       if (!byId.has(ref)) fail(`supersedes ${ref}, which does not exist`);
     }
@@ -139,16 +175,55 @@ export function checkAdrs(dir: string): string[] {
     }
   }
 
-  return errors;
+  return results;
+}
+
+/** Every problem found in dir as one "file: message" line. */
+export function checkAdrs(dir: string): string[] {
+  return checkAdrResults(dir).flatMap((result) => result.errors.map((error) => `${result.file}: ${error}`));
+}
+
+const PAD = "  ";
+const GAP = "    ";
+
+function plural(count: number, word: string): string {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
+
+/** One line per ADR (date, number, title), with the file and its problems under a failing one. */
+export function formatResults(results: AdrResult[]): string[] {
+  const lines: string[] = [];
+  for (const result of results) {
+    const mark = result.errors.length === 0 ? styleText(["bold", "green"], "✓") : styleText(["bold", "red"], "✗");
+    const date = result.date ?? "?".padEnd(10);
+    lines.push(`${PAD}${mark} ${date}${GAP}${result.number}${GAP}${result.title}`);
+    if (result.errors.length > 0) {
+      lines.push(`${PAD}    ${styleText("dim", result.file)}`);
+      for (const error of result.errors) lines.push(`${PAD}    ${error}`);
+    }
+  }
+  return lines;
+}
+
+/** The closing sentence: how many ADRs pass, or how many have problems. */
+export function summarize(results: AdrResult[], dir: string): string {
+  const failing = results.filter((result) => result.errors.length > 0);
+  if (results.length === 0) return `${PAD}No ADRs found in ${dir}.`;
+  if (failing.length === 0) {
+    return results.length === 1
+      ? `${PAD}The only ADR in ${dir} passes every check.`
+      : `${PAD}All ${results.length} ADRs in ${dir} pass every check.`;
+  }
+  const problems = failing.reduce((sum, result) => sum + result.errors.length, 0);
+  const verb = failing.length === 1 ? "has" : "have";
+  return `${PAD}${failing.length} of ${plural(results.length, "ADR")} in ${dir} ${verb} problems (${plural(problems, "problem")} in total).`;
 }
 
 if (import.meta.main) {
   const dir = process.argv[2] ?? "docs/adr";
-  const errors = checkAdrs(dir);
-  if (errors.length > 0) {
-    for (const error of errors) console.error(error);
-    console.error(`adr:check: ${errors.length} problem(s) in ${dir}`);
-    process.exit(1);
-  }
-  console.log(`adr:check: ${dir} OK`);
+  const results = checkAdrResults(dir);
+  for (const line of formatResults(results)) console.log(line);
+  console.log("");
+  console.log(summarize(results, dir));
+  if (results.some((result) => result.errors.length > 0)) process.exit(1);
 }

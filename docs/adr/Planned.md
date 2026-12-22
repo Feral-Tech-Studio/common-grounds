@@ -232,6 +232,8 @@ possible later (ADR-014 must allow it). TypeScript and ES modules on Node.js
   permission matrix: every role × every action → allowed or denied.
 - E2E with Playwright on the main flows (guest joins by link, organizer closes
   an order).
+- Repo scripts' tests (`scripts/*.test.ts`) use `node:test` for now and most
+  likely move to Vitest here.
 
 ### ADR-017 — CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
