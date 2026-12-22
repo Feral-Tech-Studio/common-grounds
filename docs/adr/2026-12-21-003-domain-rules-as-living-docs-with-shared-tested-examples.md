@@ -145,8 +145,9 @@ New documents and example files are added as the domain grows.
 
 ### When this is built
 
-The scripts are built as soon as there is a first rule to check, even if that
-comes before the package setup and CI. Until CI exists, they are run locally.
+The scripts are built right after ADR-004 sets up the package manager, because
+they need a YAML parser. They do not need CI: until it exists, they are run
+locally.
 
 ### Changing a rule
 
@@ -204,3 +205,8 @@ A change to a business rule updates, in the same pull request:
 - Two small scripts and a CI step need maintaining.
 - Several items planned as ADRs (cost-split modes, subgroups and who pays,
   participants editing only their own card) become domain documents instead.
+
+## History
+
+- 2026-12-22 — The scripts are built right after ADR-004 instead of as soon as
+  there is a first rule, because they need a package setup for the YAML parser.

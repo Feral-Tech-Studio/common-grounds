@@ -68,8 +68,9 @@ in the pull request.
 
 ### When this is built
 
-The script and the CI step are built once the repository has a package setup
-and a CI pipeline, planned for the thin slice (M3 in `Planned.md`). Until then,
+The script is built right after ADR-004 sets up the package manager. It does
+not need CI: until the CI pipeline exists (M3 in `Planned.md`), it is run
+locally, and the CI step is added with the pipeline. Until the script exists,
 the rules are checked in review.
 
 ## Alternatives considered
@@ -104,3 +105,8 @@ the rules are checked in review.
   format changes, the script changes with it.
 - The setup shows that documentation follows the same quality process as the
   code, which is part of the project's purpose as a portfolio.
+
+## History
+
+- 2026-12-22 — The script is built right after ADR-004 instead of with CI in
+  M3, because it does not need CI to run.

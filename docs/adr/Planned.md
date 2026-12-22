@@ -99,8 +99,9 @@ Sorted by milestone, then by number. The notes below follow the same order.
 ### Process
 
 1. **Package manager:** never decided. Settle in ADR-004.
-2. **CI validation (ADR-002):** settled on 2026-12-21: one small script, built
-   with the CI setup in M3, without a published site.
+2. **CI validation (ADR-002):** settled on 2026-12-21: one small script, without a
+   published site. Built right after ADR-004, without waiting for CI (changed
+   on 2026-12-22).
 3. **Example coverage (ADR-003):** settled on 2026-12-21: coverage applies only
    to documents with an examples file (pricing, cost split, permissions). Rule
    IDs are listed in each domain document's front matter.
@@ -126,12 +127,12 @@ Written.
 
 ### ADR-002 — Check ADRs in CI ✅
 Accepted on 2026-12-21: checks only, no generated index. The script is built
-with the CI setup (see ADR-017).
+right after ADR-004 and run locally until CI exists (see ADR-017).
 
 ### ADR-003 — Domain rules as living docs with shared, tested examples ✅
 Accepted on 2026-12-21 after review: rule IDs in front matter, never reused;
 coverage only for documents with an examples file; one generated table per rule;
-scripts built as soon as there is a first rule to check.
+scripts built right after ADR-004 and run locally until CI exists.
 
 ### ADR-004 — TypeScript monorepo and package manager
 - TypeScript end to end; packages: `web`, `api`, `pricing` (shared schemas).
@@ -218,6 +219,9 @@ scripts built as soon as there is a first rule to check.
 - `.vscode/extensions.json` and `.vscode/settings.json` committed as
   recommendations (VS Code is the chosen editor, but editors are a personal
   choice and not an ADR).
+- Git hooks: whether to add a pre-commit hook, for example one that runs
+  `domain:check`. Decided here at the latest; built when there is a use for it,
+  if the effort is low (see Backlog.md).
 
 ### ADR-016 — Testing strategy
 - Unit and property-based tests on the pricing engine (Vitest, fast-check).
@@ -228,8 +232,8 @@ scripts built as soon as there is a first rule to check.
 
 ### ADR-017 — CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
-- Build and run `adr:check` (ADR-002), plus `domain:check` and the example tests
-  (ADR-003).
+- Run `adr:check` (ADR-002), plus `domain:check` and the example tests
+  (ADR-003), built earlier, after ADR-004.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
