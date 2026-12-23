@@ -21,11 +21,13 @@ Accepted on 2026-12-21.
 
 ### [ADR-003 — Domain rules as living docs with shared, tested examples](2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md) ✅
 Accepted on 2026-12-21.
-- Business rules in `docs/domain/`, files named like ADRs, rule IDs in front
-  matter, never reused.
-- Examples in YAML, read by the tests; one generated table per rule.
-- Example coverage only for documents with an examples file.
-- `domain:check` and `domain:render` built with the first domain document.
+- Domain rules in `docs/domain/`, files named like ADRs, no front matter.
+- Rule IDs `NNN-RRR` in `###` headings, never reused.
+- Examples in YAML, grouped by rule, read by the tests; one generated table per
+  rule, with optional `columns` and `format`.
+- Example coverage only for documents with examples.
+- `domain:check` and `domain:render` built with the first domain document,
+  [001 pricing](../domain/2026-12-23-001-pricing.md).
 
 ### [ADR-004 — TypeScript monorepo with pnpm workspaces](2026-12-22-004-typescript-monorepo-with-pnpm-workspaces.md) ✅
 Accepted on 2026-12-22.
@@ -36,12 +38,13 @@ Accepted on 2026-12-22.
 
 ### ADR-005 — Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
-- Settle: rounding of per-kg prices that produce fractions of a cent
+- Per-kg order totals are rounded up to the cent (domain rule `001-002`).
+- Settle: rounding of per-bag shares that produce fractions of a cent
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
 - The rounding of the split is a domain rule: see [DR-03](../domain/Notes.md#dr-03--rounding-and-leftover-cents).
 
 ### ADR-006 — Permission model based on resource grants
-- Generic `grants` table: resource type (order, catalog, price table) ×
+- Generic `grants` table: resource type (order, menu, pricing rules) ×
   resource ID × principal (user or invite link) × role.
 - Roles: **owner**, **editor**, **participant**, **viewer**. What each one may do
   is a domain rule: see [DR-07](../domain/Notes.md#dr-07--what-each-role-can-do).
@@ -98,13 +101,13 @@ Accepted on 2026-12-22.
 ### ADR-014 — Front end as a PWA
 - Single-page PWA at first; installable on phones, read-only offline.
 - Must allow server or build-time rendering per route later, such as a public
-  catalog (ADR-004). Candidates: React Router in framework mode (mature),
+  menu (ADR-004). Candidates: React Router in framework mode (mature),
   TanStack Start (typed routes, fits TanStack Query, younger), SvelteKit.
   React keeps the path to React Native for a mobile app. Plain React + Vite is
   out: no per-route server rendering without another tool.
 - Simplified flows by role: participant (link → name → pick coffees → confirm →
-  amount and Pix QR code), organizer (dashboard), roaster (catalog, prices,
-  received orders).
+  amount and Pix QR code), organizer (dashboard), roaster (menu, pricing
+  rules, received orders).
 
 ### ADR-015 — Code style and tooling
 - ESLint + Prettier (or Biome), EditorConfig, format on save; the same checks
@@ -133,8 +136,8 @@ Accepted on 2026-12-22.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
-### ADR-018 — Snapshot prices and catalog when an order is closed
-- When an order is closed, it keeps a snapshot of the price table and the catalog
+### ADR-018 — Snapshot pricing rules and menu when an order is closed
+- When an order is closed, it keeps a snapshot of the pricing rules and the menu
   entries it used. Later changes by the roaster do not affect closed orders.
 - Settle: snapshot on close only, or also when an order is created; how to show
   "prices changed since you joined" for open orders.

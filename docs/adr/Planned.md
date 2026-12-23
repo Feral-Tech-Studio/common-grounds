@@ -1,6 +1,6 @@
 # Common Grounds — ADR plan
 
-Working notes to resume the architecture work later. Last updated: 2026-12-22.
+Working notes to resume the architecture work later. Last updated: 2026-12-23.
 Ideas not planned yet are kept in [Backlog.md](../Backlog.md); notes for each
 ADR in [Notes.md](Notes.md). Domain rules are planned in
 [docs/domain/Planned.md](../domain/Planned.md).
@@ -14,10 +14,11 @@ ADR in [Notes.md](Notes.md). Domain rules are planned in
 | ADR-003 — Domain rules as living docs with shared, tested examples | ✅ Written (`accepted`) |
 | ADR-004 — TypeScript monorepo with pnpm workspaces | ✅ Written (`accepted`) |
 | ADR-005 to ADR-027 | ⏳ Planned, listed below |
-| DR-01 to DR-09 | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
+| DR-01 | ✅ Written, [001 pricing](../domain/2026-12-23-001-pricing.md) |
+| DR-02 to DR-09 | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
 
-**Next:** the M2 decisions. The
-ADR-003 scripts come with the first domain document.
+**Next:** the ADR-003 scripts (`domain:check`, `domain:render`), due with the
+first domain document, then the M2 decisions.
 
 ## Conventions
 
@@ -29,8 +30,9 @@ rules) are defined in
 - **DR:** a domain rule, planned in
   [docs/domain/Planned.md](../domain/Planned.md).
 - Numbers of ADRs that are not written yet are provisional.
-- Suggested area tags (free-form, primary first): `process`, `domain`, `access`,
-  `platform`, `quality`, `privacy`, `security`, `cost`, `ux`.
+- Suggested area tags (free-form, primary first): `process`, `documentation`,
+  `domain`, `access`, `platform`, `quality`, `privacy`, `security`, `cost`,
+  `ux`.
 
 ## Milestones
 
@@ -68,7 +70,7 @@ the same order.
 | ADR-015 | ADR | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | ADR-016 | ADR | Testing strategy | quality, access | MVP | M3 | |
 | ADR-017 | ADR | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| ADR-018 | ADR | Snapshot prices and catalog when an order is closed | platform, domain | MVP | M4 | |
+| ADR-018 | ADR | Snapshot pricing rules and menu when an order is closed | platform, domain | MVP | M4 | |
 | ADR-019 | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | ADR-020 | ADR | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | ADR-021 | ADR | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
@@ -86,8 +88,8 @@ the same order.
 1. **Package manager:** settled on 2026-12-22 in ADR-004: pnpm, installed with
    mise.
 2. **Example coverage (ADR-003):** settled on 2026-12-21: coverage applies only
-   to documents with an examples file (pricing, cost split, permissions). Rule
-   IDs are listed in each domain document's front matter.
+   to documents with examples (pricing, cost split, permissions). Rule IDs are
+   `NNN-RRR`, in each rule's heading (revised 2026-12-23).
 
 ### Design
 
