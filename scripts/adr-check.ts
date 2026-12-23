@@ -10,6 +10,8 @@ const ADR_FILE = /^(\d{4}-\d{2}-\d{2})-(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const ADR_ID = /^ADR-\d{3}$/;
 const REQUIRED = ["id", "title", "status", "date", "supersedes", "superseded_by", "tags"];
 const STATUSES = ["draft", "proposed", "accepted", "rejected", "deprecated", "superseded"];
+/** Statuses of an ADR that cannot have replaced another one. */
+const NOT_IN_EFFECT = ["draft", "proposed", "rejected"];
 
 interface Adr {
   file: string;
@@ -161,9 +163,15 @@ export function checkAdrResults(dir: string): AdrResult[] {
     if (adr.supersededBy !== null && adr.status !== "superseded") {
       fail(`superseded_by is set but status is ${adr.status}, not superseded`);
     }
+    if (adr.supersedes.includes(adr.id) || adr.supersededBy === adr.id) {
+      fail("lists its own ID in supersedes or superseded_by");
+    }
     const replacement = adr.supersededBy === null ? undefined : byId.get(adr.supersededBy);
     if (replacement && !replacement.supersedes.includes(adr.id)) {
       fail(`superseded_by ${replacement.id}, but ${replacement.id} does not list ${adr.id} in supersedes`);
+    }
+    if (replacement && NOT_IN_EFFECT.includes(replacement.status)) {
+      fail(`superseded_by ${replacement.id}, which is ${replacement.status}`);
     }
     if (adr.status === "accepted") {
       for (const ref of adr.supersedes) {

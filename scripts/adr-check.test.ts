@@ -129,7 +129,7 @@ describe("adr:check", () => {
     expectOne(
       {
         [FILE]: adr({ superseded_by: "ADR-002" }),
-        "2026-12-22-002-new.md": adr({ id: "ADR-002", date: "2026-12-22", status: "proposed", supersedes: "[ADR-001]" }),
+        "2026-12-22-002-new.md": adr({ id: "ADR-002", date: "2026-12-22", status: "deprecated", supersedes: "[ADR-001]" }),
       },
       "status is accepted, not superseded",
     );
@@ -143,6 +143,38 @@ describe("adr:check", () => {
       },
       "does not list ADR-001 in supersedes",
     );
+  });
+
+  for (const status of ["draft", "proposed", "rejected"]) {
+    test(`superseded_by names a ${status} ADR`, () => {
+      expectOne(
+        {
+          [FILE]: adr({ status: "superseded", superseded_by: "ADR-002" }),
+          "2026-12-22-002-new.md": adr({ id: "ADR-002", date: "2026-12-22", status, supersedes: "[ADR-001]" }),
+        },
+        `superseded_by ADR-002, which is ${status}`,
+      );
+    });
+  }
+
+  test("superseded_by names a deprecated ADR", () => {
+    assert.deepEqual(
+      check({
+        [FILE]: adr({ status: "superseded", superseded_by: "ADR-002" }),
+        "2026-12-22-002-new.md": adr({ id: "ADR-002", date: "2026-12-22", status: "deprecated", supersedes: "[ADR-001]" }),
+      }),
+      [],
+    );
+  });
+
+  test("lists its own ID in supersedes", () => {
+    const errors = check({ [FILE]: adr({ status: "proposed", supersedes: "[ADR-001]" }) });
+    assert.ok(errors.some((e) => /its own ID/.test(e)), JSON.stringify(errors));
+  });
+
+  test("lists its own ID in superseded_by", () => {
+    const errors = check({ [FILE]: adr({ status: "superseded", superseded_by: "ADR-001" }) });
+    assert.ok(errors.some((e) => /its own ID/.test(e)), JSON.stringify(errors));
   });
 
   test("accepted ADR supersedes one not marked superseded", () => {
