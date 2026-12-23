@@ -10,6 +10,12 @@ Keep full detail for errors, security issues and destructive actions.
 When a reply has both work done and new points, list the done items first, then a
 horizontal rule (`---`), then the new points.
 
+Apply these rules to every written output too, not only replies, except:
+
+- Styling (bold, italics) only where the format renders it; none in commit messages.
+- Done items, `---`, new points: replies only.
+- Full sentences where fragments would confuse other readers.
+
 ## Grammar check
 
 If my latest message has grammar or spelling errors, end the reply with a **Grammar**
