@@ -21,11 +21,11 @@ title: Short title
 date: YYYY-MM-DD
 updated: YYYY-MM-DD
 session_id: <$CLAUDE_CODE_SESSION_ID>
-goals:                    # one line each; [] until set
+goals:                      # one line each; [] until set
   - One line
-status: open              # open | closed
-closed: YYYY-MM-DD        # only when closed
-closed_by: user           # only when closed: user | prompt | restored
+status: open                # open | closed
+closed: YYYY-MM-DD          # only when closed
+closed_by: user             # only when closed: user | prompt | restored
 restored_into: SESSION-NNN  # only when closed_by is restored
 ---
 ```
@@ -47,7 +47,10 @@ agreed; `restored` another session took over its work.
 
 - Close when the user confirms. When the goals are met and nothing is pending, ask the
   user whether to close; never close without their yes.
-- No reopening: a closed file stays closed.
+- Add one task to commit each logical change.
+- When working on a branch, add a task to open a pull request for it.
+- No reopening: a closed file stays closed. New work after closing starts a new file,
+  numbered as usual.
 
 ## Pending.md
 
