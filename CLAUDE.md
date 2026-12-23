@@ -7,6 +7,9 @@ unless asked.
 
 Keep full detail for errors, security issues and destructive actions.
 
+When a reply has both work done and new points, list the done items first, then a
+horizontal rule (`---`), then the new points.
+
 ## Grammar check
 
 If my latest message has grammar or spelling errors, end the reply with a **Grammar**
