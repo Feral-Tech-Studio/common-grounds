@@ -13,9 +13,9 @@ tags: [process, quality]
 ## Context
 
 [ADR-001](2026-12-21-001-record-architecture-decisions.md) defines how decisions
-are recorded: one Markdown file per decision in `docs/adr/`, a naming
-convention, YAML front matter and lifecycle rules (`draft`, `proposed`,
-`accepted`, `rejected`, `deprecated`, `superseded`).
+are recorded: short Markdown files in `docs/adr/`, a naming convention, YAML
+front matter and lifecycle rules (`draft`, `proposed`, `accepted`, `rejected`,
+`deprecated`, `superseded`).
 
 Those rules only help if they are followed. Without checks, mistakes creep in:
 a status outside the allowed list, an `id` that does not match the file name,
@@ -46,11 +46,16 @@ such as `Template.md` and working notes, are ignored.
   `deprecated`, `superseded`;
 - `date` is not a valid `YYYY-MM-DD` date, or differs from the date in the file
   name;
+- `supersedes` or `tags` is not a list, or `superseded_by` is neither an ADR
+  ID nor `null`;
 - `id` does not match the number in the file name, or two ADRs share a number;
+- an ADR lists its own ID in `supersedes` or `superseded_by`;
 - an ID in `supersedes` or `superseded_by` does not exist;
 - `status` is `superseded` but `superseded_by` is empty, or `superseded_by` is
   set but `status` is not `superseded`;
 - an ADR's `superseded_by` names an ADR that does not list it in `supersedes`;
+- an ADR's `superseded_by` names an ADR that is `draft`, `proposed` or
+  `rejected`;
 - an `accepted` ADR lists an ADR in `supersedes` that is not marked `superseded`
   with `superseded_by` pointing back.
 
@@ -97,8 +102,9 @@ the rules are checked in review.
 
 ## Consequences
 
-- The ADR rules from ADR-001 are checked automatically, so mistakes are caught
-  by CI before review instead of discovered later.
+- The naming and front matter rules from ADR-001 are checked automatically, so
+  mistakes are caught by CI before review instead of discovered later. The body
+  sections and the editing rules are still checked in review.
 - There is no generated summary of the decisions. Readers browse `docs/adr/` or
   the plan, and a summary can be added later if it is missed.
 - One small script and a CI step need to be maintained. If the front matter

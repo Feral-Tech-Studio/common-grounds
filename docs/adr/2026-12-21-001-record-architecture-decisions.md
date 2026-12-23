@@ -31,6 +31,7 @@ Decision Records** (ADRs): short Markdown files.
 - File name: `YYYY-MM-DD-NNN-short-title.md`.
   - The **date** (`YYYY-MM-DD`) keeps files in chronological order.
   - The **number** (`NNN`) is a unique ID for references.
+  - The **short title** is lowercase words separated by hyphens.
 
 ### Front matter
 
