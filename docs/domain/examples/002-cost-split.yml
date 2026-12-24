@@ -1,8 +1,8 @@
 002-001:
   columns:
-    - { label: A, path: input.people.A, format: order }
-    - { label: B, path: input.people.B, format: order }
-    - { label: C, path: input.people.C, format: order }
+    - { label: A, path: input.people.A, format: lines }
+    - { label: B, path: input.people.B, format: lines }
+    - { label: C, path: input.people.C, format: lines }
     - { label: Subgroup members, path: input.members }
     - { label: Delivery fee, path: input.delivery, format: cents }
     - { label: Total, path: result.total, format: cents }
@@ -49,8 +49,8 @@
       result: { total: 24425, shares: { A: 14442, B: 4992, C: 4991 }, rounded: { A: 14441, B: 4991, C: 4991 }, leftover: 2 }
 002-002:
   columns:
-    - { label: A, path: input.people.A, format: order }
-    - { label: B, path: input.people.B, format: order }
+    - { label: A, path: input.people.A, format: lines }
+    - { label: B, path: input.people.B, format: lines }
     - { label: Total, path: result.total, format: cents }
     - { label: Leftover cents, path: result.leftover }
     - { label: A pays, path: result.shares.A, format: cents }
@@ -70,9 +70,9 @@
       result: { total: 9999, shares: { A: 7500, B: 2499 }, leftover: 1 }
 002-003:
   columns:
-    - { label: A, path: input.people.A, format: order }
-    - { label: B, path: input.people.B, format: order }
-    - { label: C, path: input.people.C, format: order }
+    - { label: A, path: input.people.A, format: lines }
+    - { label: B, path: input.people.B, format: lines }
+    - { label: C, path: input.people.C, format: lines }
     - { label: Total, path: result.total, format: cents }
     - { label: Leftover cents, path: result.leftover }
     - { label: A pays, path: result.shares.A, format: cents }
@@ -95,9 +95,9 @@
       result: { total: 46250, shares: { A: 27750, B: 9250, C: 9250 }, leftover: 0 }
 002-004:
   columns:
-    - { label: A, path: input.people.A, format: order }
-    - { label: B, path: input.people.B, format: order }
-    - { label: C, path: input.people.C, format: order }
+    - { label: A, path: input.people.A, format: lines }
+    - { label: B, path: input.people.B, format: lines }
+    - { label: C, path: input.people.C, format: lines }
     - { label: Delivery fee, path: input.delivery, format: cents }
     - { label: Total, path: result.total, format: cents }
     - { label: Leftover cents, path: result.leftover }

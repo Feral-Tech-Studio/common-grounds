@@ -187,12 +187,12 @@ describe("domain:render", () => {
 });
 
 describe("formats", () => {
-  test("cents, kg and order", () => {
+  test("cents, kg and lines", () => {
     assert.equal(formatValue(9999, "cents"), "R$ 99.99");
     assert.equal(formatValue(18900, "cents"), "R$ 189.00");
     assert.equal(formatValue(1500, "kg"), "1.5 kg");
     assert.equal(formatValue(1000, "kg"), "1 kg");
-    assert.equal(formatValue([{ grams: 500, bags: 1 }, { grams: 250, bags: 2 }], "order"), "1 × 500 g + 2 × 250 g");
+    assert.equal(formatValue([{ grams: 500, bags: 1 }, { grams: 250, bags: 2 }], "lines"), "1 × 500 g + 2 × 250 g");
   });
 
   test("strings as written, missing values as a dash", () => {

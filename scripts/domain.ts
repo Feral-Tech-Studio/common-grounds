@@ -13,7 +13,7 @@ const HEADING = /^(#{1,6})\s/;
 const FENCE = /^\s*(```|~~~)/;
 const START = /^<!-- examples:start rule=(\S+).*-->$/;
 const END = /^<!-- examples:end -->$/;
-const FORMATS = ["cents", "kg", "order"];
+const FORMATS = ["cents", "kg", "lines"];
 const EMPTY_CELL = "—";
 
 export interface Column {
@@ -287,7 +287,7 @@ function inlineYaml(value: unknown): string {
   return stringify(value, { collectionStyle: "flow", lineWidth: 0 }).trim();
 }
 
-function isOrder(value: unknown): value is { grams: number; bags: number }[] {
+function isLines(value: unknown): value is { grams: number; bags: number }[] {
   return (
     Array.isArray(value) &&
     value.every((line) => isMapping(line) && typeof line.grams === "number" && typeof line.bags === "number")
@@ -299,7 +299,7 @@ export function formatValue(value: unknown, format?: string): string {
   if (value === undefined || value === null) return EMPTY_CELL;
   if (format === "cents" && typeof value === "number") return `R$ ${(value / 100).toFixed(2)}`;
   if (format === "kg" && typeof value === "number") return `${value / 1000} kg`;
-  if (format === "order" && isOrder(value)) return value.map((line) => `${line.bags} × ${line.grams} g`).join(" + ");
+  if (format === "lines" && isLines(value)) return value.map((line) => `${line.bags} × ${line.grams} g`).join(" + ");
   if (typeof value === "string") return value;
   if (typeof value === "number" || typeof value === "boolean") return String(value);
   return inlineYaml(value);

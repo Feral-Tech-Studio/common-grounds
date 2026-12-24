@@ -49,14 +49,14 @@ Their examples are the **same data the tests use**.
   markers, with the rule's `columns`; without them, input and result are shown
   as YAML. Never edited by hand.
 - A column may name a `format` for its values, such as `cents` (`R$ 99.99`),
-  `kg` (`1.5 kg`) or `order` (`1 × 500 g + 2 × 250 g`).
+  `kg` (`1.5 kg`) or `lines` (`1 × 500 g + 2 × 250 g`).
 
 ### Workflow in practice
 
 The first domain document,
 [2026-12-23-001-pricing.md](../domain/2026-12-23-001-pricing.md), and its
 examples, [001-pricing.yml](../domain/examples/001-pricing.yml); the input holds
-the roaster's pricing rules and the order.
+the roaster's pricing rules and the group order.
 
 ### Checks
 
