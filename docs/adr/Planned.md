@@ -40,7 +40,7 @@ rules) are defined in
 |---|---|
 | M0 — Process | How decisions and domain rules are recorded |
 | M1 — Foundation | Monorepo and package manager, needed by all tooling; application shape |
-| M2 — Core decisions | Money, permissions, guest identity, invite links and hosting, plus the pricing and split rules |
+| M2 — Core decisions | Money, permissions, guest identity, invite links, hosting and the snapshot, plus the pricing and split rules |
 | M3 — Thin slice | One flow working end to end: a guest joins by link, orders and sees their amount |
 | M4 — Rest of the MVP | Everything else in the MVP, each ADR written when its decision comes up |
 | M5 — v2 | Pix, operations |
@@ -63,6 +63,7 @@ the same order.
 | | Identity of guests who join by link | access, domain | MVP | M2 | |
 | | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
 | | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
 | | Pricing engine as an isolated package, run in frontend and backend | platform, domain, quality | MVP | M3 | |
 | | Authentication library: Better Auth | access, platform | MVP | M3 | |
 | | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
@@ -71,7 +72,6 @@ the same order.
 | | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| | Snapshot pricing rules and menu when a group order is issued | platform, domain | MVP | M4 | |
 | | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |

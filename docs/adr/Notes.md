@@ -84,6 +84,15 @@ Accepted on 2026-12-24.
 - The owner can revoke them at any time. Joining gives the person their own
   grant, so revoking a link only stops new joins (open question 1, settled).
 
+### Snapshot the menu and pricing rules when a group order is tied to them
+- When a group order is tied to a menu and pricing rules, it keeps a snapshot
+  of them (settled on 2026-12-24). Later changes by the roaster do not affect
+  it, in any state.
+- Rule 003-008 reads the menu and pricing rules from this snapshot.
+- While the group order is open, the snapshot can be refreshed. The group
+  order shows when its snapshot was taken, and a refresh is made noticeable.
+- Settle: who may refresh it (owner and editors?).
+
 ### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
 - Runs in the frontend (instant preview) and in the backend (authoritative
@@ -142,12 +151,6 @@ Accepted on 2026-12-24.
   the first domain document.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
-
-### Snapshot pricing rules and menu when a group order is issued
-- When a group order is issued, it keeps a snapshot of the pricing rules and
-  the menu entries it used. Later changes by the roaster do not affect it.
-- Settle: snapshot on issue only, or also when a group order is created; how
-  to show "prices changed since you joined" for open group orders.
 
 ### Keeping personal data from roasters
 - How the API keeps the personal data of the people in a group order out of what roasters receive,

@@ -102,8 +102,9 @@ working notes, not a domain document.
 
 ### Group order lifecycle
 - Grind per line: whole bean or ground; the same coffee can appear on two lines.
-- States: **open** → **issued** (sent to the roaster; cards locked, prices
-  frozen: the snapshot ADR moves from close to issue) → **received** (the
+- States: **open** → **issued** (sent to the roaster; cards locked; prices
+  come from the snapshot taken when the group order was tied to the menu and
+  pricing rules) → **received** (the
   roaster delivers everything to one address) → **closed** (manual action,
   suggested once received and every card is paid; allowed with unpaid cards).
   **Cancelled** from open, issued or received.
