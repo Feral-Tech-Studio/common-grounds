@@ -62,8 +62,9 @@ working notes, not a domain document.
   group order; a card holder may remove their card's members. The owner may
   downgrade an editor to card holder or viewer, or remove them.
 - Card holders can be removed only while the group order is open; removing
-  one deletes their card, its personal orders and its grants. After that,
-  the card's people keep access to it.
+  one removes them and their card's people from the group order, deleting
+  the card, its personal orders and its grants. From issued on, card holders
+  cannot be removed, so they can always see what they ordered.
 - Group orders are never public; only menus and pricing rules can be.
 - One owner per resource. The owner may transfer ownership to an editor or,
   in a group order, a card holder. The former owner becomes an editor and

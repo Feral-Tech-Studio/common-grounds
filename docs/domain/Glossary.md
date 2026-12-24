@@ -13,10 +13,10 @@ Terms used in the docs and the code. Three kinds of terms are kept apart:
 ## Resources
 
 - **Resource:** anything a user owns and shares through grants: a group
-  order, a menu or pricing rules.
-- **Public resource:** any resource may be made public: anyone can view it
-  by link, read only, without a grant. Public resources are also listed and
-  searchable.
+  order, a card, a menu or pricing rules.
+- **Public resource:** a menu or pricing rules made public: anyone can view
+  it by link, read only, without a grant. Public resources are also listed
+  and searchable. Group orders are never public.
 - **Menu:** the coffees a roaster sells.
 - **Pricing rules:** bag prices, per-kg tiers and the delivery fee
   ([001 — Pricing](2026-12-23-001-pricing.md)).
