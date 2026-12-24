@@ -43,7 +43,7 @@ rules) are defined in
 | M2 — Core decisions | Money, permissions, guest identity, invite links and hosting, plus the pricing and split rules |
 | M3 — Thin slice | One flow working end to end: a guest joins by link, orders and sees their amount |
 | M4 — Rest of the MVP | Everything else in the MVP, each ADR written when its decision comes up |
-| M5 — v2 | Pix, v1 import, operations |
+| M5 — v2 | Pix, operations |
 | M6 — v3 | Live updates |
 
 ## Full list
@@ -72,11 +72,9 @@ the same order.
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
 | | Snapshot pricing rules and menu when a group order is issued | platform, domain | MVP | M4 | |
-| | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
-| | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
 | | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
 | | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
 | | Backups and restore testing | quality | v2 | M5 | |
@@ -87,8 +85,8 @@ the same order.
 1. **Revoking an invite link:** settled on 2026-12-24. Joining gives the person
    their own grant; revoking the link only stops new joins. Removing someone
    is a separate action.
-2. **Card codes:** they are short, appear in links and persist across group orders.
-   Should the public codes ADR state that a code only identifies and never grants access?
+2. **Card codes:** settled on 2026-12-24. Dropped: they only let the v1
+   prototype hand over orders without a backend, and v1 data is not imported.
 3. **Phase of backups and rate limiting:** both are planned for v2 (backups ADR
    and Postgres instead of Redis ADR), but the MVP already has real group orders and public links. Move backups
    and the rate limiting of login and invite links to the MVP?

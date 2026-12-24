@@ -149,12 +149,6 @@ Proposed on 2026-12-24.
 - Settle: snapshot on issue only, or also when a group order is created; how
   to show "prices changed since you joined" for open group orders.
 
-### Short public codes, separate from internal IDs
-- 5-character codes from an alphabet without ambiguous characters
-  (no O/0, I/1/L), separate from internal database IDs.
-- Used in links, share messages and imports.
-- See open question 2 in [Planned.md](Planned.md#open-questions) and [Card codes kept across group orders](../domain/Notes.md#card-codes-kept-across-group-orders).
-
 ### Keeping personal data from roasters
 - How the API keeps the personal data of the people in a group order out of what roasters receive,
   and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
@@ -173,10 +167,6 @@ Proposed on 2026-12-24.
 - Only if AI becomes part of the process: Claude Code in VS Code, a `CLAUDE.md`
   kept up to date with the stack, conventions and ADR rules, and mandatory human
   review of generated changes.
-
-### Compatibility with v1 `CAFE:` codes
-- Import v1 share codes (person, order, catalog, prices, all orders) as a
-  migration path.
 
 ### Postgres instead of Redis
 - `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for

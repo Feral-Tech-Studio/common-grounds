@@ -104,10 +104,7 @@ working notes, not a domain document.
   suggested once received and every card is paid; allowed with unpaid cards).
   **Cancelled** from open, issued or received.
 - Paid flags stay editable after closing.
-- Group orders can be duplicated; the new one keeps the people and their codes.
-
-### Card codes kept across group orders
-- A person keeps their card code across group orders. The code format is in the public codes ADR.
+- Group orders can be duplicated; the new one keeps the people.
 
 ### Amount charged in each person's Pix code
 - Each person's Pix code carries the amount they owe.
