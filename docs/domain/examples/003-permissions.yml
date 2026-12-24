@@ -74,6 +74,9 @@
     - { input: { state: received, role: editor, action: close the group order }, result: { access: allowed } }
     - { input: { state: issued, role: owner, action: cancel the group order }, result: { access: allowed } }
     - { input: { state: received, role: card holder, action: close the group order }, result: { access: denied } }
+    - { input: { state: open, role: editor, action: refresh the snapshot }, result: { access: allowed } }
+    - { input: { state: open, role: card holder, action: refresh the snapshot }, result: { access: denied } }
+    - { input: { state: issued, role: owner, action: refresh the snapshot }, result: { access: denied } }
 003-005:
   columns:
     - { label: State, path: input.state }

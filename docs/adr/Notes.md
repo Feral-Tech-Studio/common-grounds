@@ -92,7 +92,7 @@ Accepted on 2026-12-24.
 - Rule 003-008 reads the menu and pricing rules from this snapshot.
 - While the group order is open, the snapshot can be refreshed. The group
   order shows when its snapshot was taken, and a refresh is made noticeable.
-- Settle: who may refresh it (owner and editors?).
+- The owner and editors may refresh it.
 
 ### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
