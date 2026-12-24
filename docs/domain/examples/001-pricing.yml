@@ -9,7 +9,6 @@
           roaster: Torra Exemplo
           bags: { 250: [3599, 5989, 8599, 9999], 500: [5099] }
           per_kg: { 1000: 9599, 2000: 9450, 5000: 9250 }
-          delivery: { Belo Horizonte: 800, São Paulo: In-store pickup }
         order: [{ grams: 250, bags: 1 }]
       result: { total: 3599 }
     - description: 2 bags of 250 g
@@ -58,20 +57,19 @@
   columns:
     - { label: Roaster, path: input.pricing.roaster }
     - { label: Order, path: input.order, format: order }
-    - { label: City, path: input.delivery.city }
+    - { label: Delivery set by the roaster, path: input.delivery, format: cents }
     - { label: Order total, path: result.subtotal, format: cents }
-    - { label: Delivery, path: result.delivery, format: cents }
     - { label: Total, path: result.total, format: cents }
   examples:
     - description: priced by bag, with delivery
-      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: { city: Belo Horizonte } }
+      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: 800 }
       result: { subtotal: 9999, delivery: 800, total: 10799 }
     - description: priced by kg, with delivery
-      input: { pricing: *sample, order: [{ grams: 500, bags: 4 }], delivery: { city: Belo Horizonte } }
+      input: { pricing: *sample, order: [{ grams: 500, bags: 4 }], delivery: 800 }
       result: { subtotal: 18900, delivery: 800, total: 19700 }
-    - description: in-store pickup in the city
-      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: { city: São Paulo } }
+    - description: in-store pickup
+      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: In-store pickup }
       result: { subtotal: 9999, delivery: In-store pickup, total: 9999 }
-    - description: city not served, delivery unavailable
-      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: { city: Rio de Janeiro } }
+    - description: delivery unavailable
+      input: { pricing: *sample, order: [{ grams: 250, bags: 4 }], delivery: Unavailable }
       result: { subtotal: 9999, delivery: Unavailable }
