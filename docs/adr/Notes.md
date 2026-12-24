@@ -46,18 +46,20 @@ Accepted on 2026-12-23; split from ADR-004.
 
 ### Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
-- Per-kg order totals are rounded up to the cent (domain rule `001-002`).
+- Per-kg group order totals are rounded up to the cent (domain rule `001-002`).
 - Settle: rounding of per-bag shares that produce fractions of a cent
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
 ### Permission model based on resource grants
-- Generic `grants` table: resource type (order, menu, pricing rules) ×
+- Generic `grants` table: resource type (group order, menu, pricing
+  rules) ×
   resource ID × principal (user or invite link) × role.
-- Roles: **owner**, **editor**, **participant**, **viewer**. What each one may do
+- Roles: **owner**, **editor**, **viewer**, **card holder**, **member**. What
+  each one may do
   is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
-- Each card has an owner; the API checks ownership on every change.
-- Authorization is always enforced in the API; the frontend only hides controls.
+- Authorization, as the role rules define it, is always enforced in the API;
+  the frontend only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
   resource type; external authorization service (overkill here).
 - See open question 1 in [Planned.md](Planned.md#open-questions).
@@ -66,8 +68,8 @@ Accepted on 2026-12-23; split from ADR-004.
 - A guest opens an invite link, enters a name and gets a lightweight guest
   account. It can later be upgraded to a full account (email or Google) without
   losing its history.
-- Example: a participant's relative gets a link and places their own order, or the
-  participant orders for them inside their subgroup.
+- Example: a card holder's relative gets a link and places their own personal
+  order, or the card holder adds a personal order for them on their card.
 - Settle: whether some links require email; how a guest session is kept
   (cookie lifetime, recovery). See open question 1 in [Planned.md](Planned.md#open-questions).
 
@@ -75,7 +77,7 @@ Accepted on 2026-12-23; split from ADR-004.
 - Railway Hobby (~US$ 5/month, fee counts toward usage): API, frontend and
   Postgres together, Cloudflare in front (free CDN, TLS, domain).
 - Rejected: Supabase Free + Vercel (US$ 0, but free projects pause after a week
-  of low activity, and orders are roughly monthly; paid plan from US$ 25/month);
+  of low activity, and group orders are roughly monthly; paid plan from US$ 25/month);
   Neon + Cloudflare (free, no pause, more pieces to run).
 - Consequences: auth, permissions and live updates are built in the backend;
   standard Postgres and Docker reduce lock-in.
@@ -113,9 +115,9 @@ Accepted on 2026-12-23; split from ADR-004.
   TanStack Start (typed routes, fits TanStack Query, younger), SvelteKit.
   React keeps the path to React Native for a mobile app. Plain React + Vite is
   out: no per-route server rendering without another tool.
-- Simplified flows by role: participant (link → name → pick coffees → confirm →
+- Simplified flows by role: card holder or member (link → name → pick coffees → confirm →
   amount and Pix QR code), organizer (dashboard), roaster (menu, pricing
-  rules, received orders).
+  rules, received group orders).
 
 ### Code style and tooling
 - ESLint + Prettier (or Biome), EditorConfig, format on save; the same checks
@@ -132,7 +134,7 @@ Accepted on 2026-12-23; split from ADR-004.
 - Integration tests against a real Postgres (Testcontainers), including a
   permission matrix: every role × every action → allowed or denied.
 - E2E with Playwright on the main flows (guest joins by link, organizer closes
-  an order).
+  a group order).
 - Repo scripts' tests (`scripts/*.test.ts`) use `node:test` for now and most
   likely move to Vitest here.
 
@@ -144,17 +146,17 @@ Accepted on 2026-12-23; split from ADR-004.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
-### Snapshot pricing rules and menu when an order is closed
-- When an order is closed, it keeps a snapshot of the pricing rules and the menu
-  entries it used. Later changes by the roaster do not affect closed orders.
-- Settle: snapshot on close only, or also when an order is created; how to show
-  "prices changed since you joined" for open orders.
+### Snapshot pricing rules and menu when a group order is closed
+- When a group order is closed, it keeps a snapshot of the pricing rules and the menu
+  entries it used. Later changes by the roaster do not affect closed group orders.
+- Settle: snapshot on close only, or also when a group order is created; how to show
+  "prices changed since you joined" for open group orders.
 
 ### Short public codes, separate from internal IDs
 - 5-character codes from an alphabet without ambiguous characters
   (no O/0, I/1/L), separate from internal database IDs.
 - Used in links, share messages and imports.
-- See open question 2 in [Planned.md](Planned.md#open-questions) and [Card codes kept across orders](../domain/Notes.md#card-codes-kept-across-orders).
+- See open question 2 in [Planned.md](Planned.md#open-questions) and [Card codes kept across group orders](../domain/Notes.md#card-codes-kept-across-group-orders).
 
 ### Observability
 - OpenTelemetry in the backend (vendor-neutral).
@@ -175,8 +177,8 @@ Accepted on 2026-12-23; split from ADR-004.
 - Import v1 share codes (person, order, catalog, prices, all orders) as a
   migration path.
 
-### Keeping participants' data from roasters
-- How the API keeps participants' personal data out of what roasters receive,
+### Keeping personal data from roasters
+- How the API keeps the personal data of the people in a group order out of what roasters receive,
   and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
 
 ### Postgres instead of Redis
@@ -197,6 +199,6 @@ Accepted on 2026-12-23; split from ADR-004.
 
 ### Live updates
 - Start with polling (every 10–20 s). Later, Server-Sent Events: writes stay on
-  the normal API and SSE only notifies "order X changed".
+  the normal API and SSE only notifies "group order X changed".
 - Postgres `LISTEN/NOTIFY` fans out events across replicas.
 - WebSockets rejected: two-way, field-level real-time editing is not needed.

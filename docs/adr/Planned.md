@@ -70,12 +70,12 @@ the same order.
 | | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| | Snapshot pricing rules and menu when an order is closed | platform, domain | MVP | M4 | |
+| | Snapshot pricing rules and menu when a group order is closed | platform, domain | MVP | M4 | |
 | | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
 | | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
-| | Keeping participants' data from roasters (privacy and LGPD) | privacy, access | v2 | M5 | |
+| | Keeping personal data from roasters (privacy and LGPD) | privacy, access | v2 | M5 | |
 | | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
 | | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
 | | Backups and restore testing | quality | v2 | M5 | |
@@ -86,10 +86,10 @@ the same order.
 1. **Revoking an invite link:** do guests who already joined lose access? This
    decides whether the grant belongs to the link or to the guest. Settle the
    permission model, guest identity and invite link ADRs together.
-2. **Card codes:** they are short, appear in links and persist across orders.
+2. **Card codes:** they are short, appear in links and persist across group orders.
    Should the public codes ADR state that a code only identifies and never grants access?
 3. **Phase of backups and rate limiting:** both are planned for v2 (backups ADR
-   and Postgres instead of Redis ADR), but the MVP already has real orders and public links. Move backups
+   and Postgres instead of Redis ADR), but the MVP already has real group orders and public links. Move backups
    and the rate limiting of login and invite links to the MVP?
 
 ## Stack summary

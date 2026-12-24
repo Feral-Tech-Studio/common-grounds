@@ -17,7 +17,7 @@ Milestones, open questions and the ADRs are in
 - Documents are named `YYYY-MM-DD-NNN-short-title.md` when written (ADR-003);
   the table below uses short names until then.
 - Pricing rules and menus are resources in the application, owned by a roaster,
-  like orders. Domain rules describe how they work; the prices in the notes
+  like group orders. Domain rules describe how they work; the prices in the notes
   and examples are sample values, not the app's data.
 
 ## Full list
@@ -29,9 +29,9 @@ Sorted by milestone, then in the order to write them.
 | 001 | Bag and per-kg prices, delivery fee | [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md) | MVP | M2 | ✅ Written |
 | 002 | Cost-split modes | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
 | 002 | Rounding and leftover cents | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
-| | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
+| | What each role can do; card holders edit only their own card, members only their own personal order | `permissions.md` | MVP | M2 | |
 | | Subgroups and who pays | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M4 | |
-| | Order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
-| | Card codes kept across orders | `orders.md` | MVP | M4 | |
+| | Group order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
+| | Card codes kept across group orders | `orders.md` | MVP | M4 | |
 | | What roasters can see | `permissions.md` | v2 | M5 | |
 | | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |
