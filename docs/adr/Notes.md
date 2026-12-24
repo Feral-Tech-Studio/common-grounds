@@ -157,6 +157,19 @@ Accepted on 2026-12-24.
 - How the API keeps the personal data of the people in a group order out of what roasters receive,
   and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
 
+### Postgres instead of Redis
+- `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for
+  rate limiting (login and invite links).
+- Add Redis only when there is a concrete need, recorded in a new ADR.
+- In the MVP (open question 3 in [Planned.md](Planned.md#open-questions),
+  settled).
+
+### Backups and restore testing
+- Automatic Postgres backups and a documented restore test, repeated
+  periodically.
+- In the MVP (open question 3 in [Planned.md](Planned.md#open-questions),
+  settled).
+
 ### Observability
 - OpenTelemetry in the backend (vendor-neutral).
 - Grafana Cloud Free: metrics, logs (Loki) and traces (Tempo); 14-day retention.
@@ -172,21 +185,10 @@ Accepted on 2026-12-24.
   kept up to date with the stack, conventions and ADR rules, and mandatory human
   review of generated changes.
 
-### Postgres instead of Redis
-- `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for
-  rate limiting (login and invite links).
-- Add Redis only when there is a concrete need, recorded in a new ADR.
-- See open question 3 in [Planned.md](Planned.md#open-questions).
-
 ### Pix with key and QR code
 - Generate the Pix "copia e cola" payload and QR code in the frontend; no bank
   integration. The amount is a domain rule: see [Amount charged in each person's Pix code](../domain/Notes.md#amount-charged-in-each-persons-pix-code).
 - Settle: where the Pix key is stored and who can see it (security).
-
-### Backups and restore testing
-- Automatic Postgres backups and a documented restore test, repeated
-  periodically.
-- See open question 3 in [Planned.md](Planned.md#open-questions).
 
 ### Live updates
 - Start with polling (every 10–20 s). Later, Server-Sent Events: writes stay on

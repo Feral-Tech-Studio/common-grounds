@@ -32,8 +32,9 @@ A guideline, not a commitment; milestones are defined in
 1. M2: core decisions above, plus the pricing package.
 2. M3: thin slice: a guest joins by link, orders and sees their amount;
    deployed, with CI.
-3. M4: rest of the MVP: lifecycle, roaster view, privacy.
-4. M5: Pix and operations.
+3. M4: rest of the MVP: lifecycle, roaster view, privacy, rate limiting,
+   backups.
+4. M5: Pix.
 5. M6: live updates.
 
 ## Ideas

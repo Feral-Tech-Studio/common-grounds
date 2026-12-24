@@ -43,7 +43,7 @@ rules) are defined in
 | M2 — Core decisions | Money, permissions, guest identity, invite links, hosting and the snapshot, plus the pricing and split rules |
 | M3 — Thin slice | One flow working end to end: a guest joins by link, orders and sees their amount |
 | M4 — Rest of the MVP | Everything else in the MVP, each ADR written when its decision comes up |
-| M5 — v2 | Pix, operations |
+| M5 — v2 | Pix |
 | M6 — v3 | Live updates |
 
 ## Full list
@@ -73,11 +73,11 @@ the same order.
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
 | | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
+| | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | MVP | M4 | |
+| | Backups and restore testing | quality | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
-| | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
 | | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
-| | Backups and restore testing | quality | v2 | M5 | |
 | | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
 
 ## Open questions
@@ -87,9 +87,10 @@ the same order.
    is a separate action.
 2. **Card codes:** settled on 2026-12-24. Dropped: they only let the v1
    prototype hand over orders without a backend, and v1 data is not imported.
-3. **Phase of backups and rate limiting:** both are planned for v2 (backups ADR
-   and Postgres instead of Redis ADR), but the MVP already has real group orders and public links. Move backups
-   and the rate limiting of login and invite links to the MVP?
+3. **Phase of backups and rate limiting:** settled on 2026-12-24. Both move
+   to the MVP (M4), since it already has real group orders and public invite
+   links: the backups ADR and the Postgres instead of Redis ADR, which covers
+   the rate limiting of login and invite links.
 
 ## Stack summary
 
