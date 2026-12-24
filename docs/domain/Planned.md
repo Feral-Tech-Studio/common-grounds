@@ -1,6 +1,6 @@
 # Common Grounds — domain rule plan
 
-Domain rules (DR) planned for the living documents in this folder, as decided
+Domain rules planned for the living documents in this folder, as decided
 in
 [ADR-003](../adr/2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md).
 Milestones, open questions and the ADRs are in
@@ -20,14 +20,14 @@ Milestones, open questions and the ADRs are in
 
 Sorted by milestone, then in the order to write them.
 
-| Nº | Type | Title | Document | Phase | Milestone | State |
-|---|---|---|---|---|---|---|
-| 001 | DR | Bag and per-kg prices, delivery fee | [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md) | MVP | M2 | ✅ Written |
-| | DR | Cost-split modes | `cost-split.md` | MVP | M2 | |
-| | DR | Rounding and leftover cents | `cost-split.md` | MVP | M2 | |
-| | DR | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
-| | DR | Subgroups and who pays | `cost-split.md` | MVP | M4 | |
-| | DR | Order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
-| | DR | Card codes kept across orders | `orders.md` | MVP | M4 | |
-| | DR | What roasters can see | `permissions.md` | v2 | M5 | |
-| | DR | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |
+| Nº | Title | Document | Phase | Milestone | State |
+|---|---|---|---|---|---|
+| 001 | Bag and per-kg prices, delivery fee | [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md) | MVP | M2 | ✅ Written |
+| | Cost-split modes | `cost-split.md` | MVP | M2 | |
+| | Rounding and leftover cents | `cost-split.md` | MVP | M2 | |
+| | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
+| | Subgroups and who pays | `cost-split.md` | MVP | M4 | |
+| | Order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
+| | Card codes kept across orders | `orders.md` | MVP | M4 | |
+| | What roasters can see | `permissions.md` | v2 | M5 | |
+| | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |

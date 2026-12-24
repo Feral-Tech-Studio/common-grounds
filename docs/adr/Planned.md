@@ -27,8 +27,6 @@ rules) are defined in
 [ADR-001](2026-12-21-001-record-architecture-decisions.md) and not repeated here.
 
 - **ADR:** an architecture decision, recorded in `docs/adr/`.
-- **DR:** a domain rule, planned in
-  [docs/domain/Planned.md](../domain/Planned.md).
 - Planned ADRs have no number; each gets the next free one when written.
 - Suggested area tags (free-form, primary first): `process`, `documentation`,
   `domain`, `access`, `platform`, `quality`, `privacy`, `security`, `cost`,
@@ -51,36 +49,36 @@ rules) are defined in
 Sorted by milestone, then in the order to write them. The notes in [Notes.md](Notes.md) follow
 the same order.
 
-| Nº | Type | Title | Areas | Phase | Milestone | State |
-|---|---|---|---|---|---|---|
-| ADR-001 | ADR | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
-| ADR-002 | ADR | Check ADRs in CI | process, quality | MVP | M0 | ✅ Accepted |
-| ADR-003 | ADR | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
-| ADR-004 | ADR | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
-| ADR-005 | ADR | Web client and HTTP API | platform | MVP | M1 | ✅ Accepted |
-| | ADR | Money in integer cents | platform, domain | MVP | M2 | |
-| | ADR | Permission model based on resource grants | access, platform | MVP | M2 | |
-| | ADR | Identity of guests who join by link | access, domain | MVP | M2 | |
-| | ADR | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
-| | ADR | Invite links with role, expiry and revocation | access | MVP | M2 | |
-| | ADR | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
-| | ADR | Authentication library: Better Auth | access, platform | MVP | M3 | |
-| | ADR | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
-| | ADR | ORM and migrations: Drizzle | platform | MVP | M3 | |
-| | ADR | Front end framework | platform, ux | MVP | M3 | |
-| | ADR | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
-| | ADR | Testing strategy | quality, access | MVP | M3 | |
-| | ADR | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| | ADR | Snapshot pricing rules and menu when an order is closed | platform, domain | MVP | M4 | |
-| | ADR | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
-| | ADR | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
-| | ADR | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
-| | ADR | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
-| | ADR | Keeping participants' data from roasters (privacy and LGPD) | privacy, access | v2 | M5 | |
-| | ADR | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
-| | ADR | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
-| | ADR | Backups and restore testing | quality | v2 | M5 | |
-| | ADR | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
+| Nº | Title | Areas | Phase | Milestone | State |
+|---|---|---|---|---|---|
+| ADR-001 | Record architecture decisions | process | MVP | M0 | ✅ Accepted |
+| ADR-002 | Check ADRs in CI | process, quality | MVP | M0 | ✅ Accepted |
+| ADR-003 | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
+| ADR-004 | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
+| ADR-005 | Web client and HTTP API | platform | MVP | M1 | ✅ Accepted |
+| | Money in integer cents | platform, domain | MVP | M2 | |
+| | Permission model based on resource grants | access, platform | MVP | M2 | |
+| | Identity of guests who join by link | access, domain | MVP | M2 | |
+| | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
+| | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
+| | Authentication library: Better Auth | access, platform | MVP | M3 | |
+| | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
+| | ORM and migrations: Drizzle | platform | MVP | M3 | |
+| | Front end framework | platform, ux | MVP | M3 | |
+| | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
+| | Testing strategy | quality, access | MVP | M3 | |
+| | CI/CD and preview environments | quality, platform | MVP | M3 | |
+| | Snapshot pricing rules and menu when an order is closed | platform, domain | MVP | M4 | |
+| | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
+| | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
+| | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
+| | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
+| | Keeping participants' data from roasters (privacy and LGPD) | privacy, access | v2 | M5 | |
+| | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
+| | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
+| | Backups and restore testing | quality | v2 | M5 | |
+| | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
 
 ## Open questions
 

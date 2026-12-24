@@ -1,6 +1,6 @@
 # Common Grounds — domain rule notes
 
-Notes for each domain rule (DR) in [Planned.md](Planned.md), in the same
+Notes for each domain rule in [Planned.md](Planned.md), in the same
 order: the starting point for the domain documents in this folder. These are
 working notes, not a domain document.
 
