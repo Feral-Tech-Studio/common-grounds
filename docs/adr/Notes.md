@@ -1,5 +1,9 @@
 # Common Grounds — ADR notes
 
+> **Working notes:** they may be outdated or misleading, and only give the
+> broader picture. The written ADRs, domain documents, domain rules and their
+> examples are what counts.
+
 Notes for each ADR in [Planned.md](Planned.md), in the same order. For a
 planned ADR: the proposed decision, main alternatives and points to settle, as
 the starting point for writing it. For a written ADR: a short summary; the ADR

@@ -1,5 +1,9 @@
 # Common Grounds — ADR plan
 
+> **Working notes:** they may be outdated or misleading, and only give the
+> broader picture. The written ADRs, domain documents, domain rules and their
+> examples are what counts.
+
 Working notes to resume the architecture work later. Last updated: 2026-12-23.
 Ideas not planned yet are kept in [Backlog.md](../Backlog.md); notes for each
 ADR in [Notes.md](Notes.md). Domain rules are planned in

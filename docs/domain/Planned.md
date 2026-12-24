@@ -1,5 +1,9 @@
 # Common Grounds — domain rule plan
 
+> **Working notes:** they may be outdated or misleading, and only give the
+> broader picture. The written ADRs, domain documents, domain rules and their
+> examples are what counts.
+
 Domain rules planned for the living documents in this folder, as decided
 in
 [ADR-003](../adr/2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md).

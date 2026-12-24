@@ -1,5 +1,9 @@
 # Common Grounds — Backlog
 
+> **Working notes:** they may be outdated or misleading, and only give the
+> broader picture. The written ADRs, domain documents, domain rules and their
+> examples are what counts.
+
 Ideas and tasks worth keeping that are not scheduled yet. `#` is the order in
 which to pick them up; renumber when an item is added or removed. When an item
 is picked up, move it to [Planned.md](adr/Planned.md) or to the work that

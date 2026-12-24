@@ -1,10 +1,14 @@
 # Common Grounds — domain rule notes
 
+> **Working notes:** they may be outdated or misleading, and only give the
+> broader picture. The written ADRs, domain documents, domain rules and their
+> examples are what counts.
+
 Notes for each domain rule in [Planned.md](Planned.md), in the same
 order: the starting point for the domain documents in this folder. These are
 working notes, not a domain document.
 
-### Bag and per-kg prices, delivery fee
+### [Bag and per-kg prices, delivery fee](2026-12-23-001-pricing.md) ✅
 - Written as [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md); it wins
   if the two differ.
 - Pricing rules are a resource in the application, owned by a roaster (like an
@@ -27,7 +31,7 @@ working notes, not a domain document.
 - Delivery is optional; per city, the roaster sets a fee or in-store pickup.
   Any other city: delivery unavailable. Belo Horizonte: R$ 8.00.
 
-### Cost-split modes
+### [Cost-split modes](2026-12-24-002-cost-split.md) ✅
 - Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md); it
   wins if the two differ.
 - No mode to choose: the split follows how the order is priced.
@@ -36,7 +40,7 @@ working notes, not a domain document.
   - Priced by weight: each person pays in proportion to the weight they ordered.
 - Delivery: one fee, divided equally among the people in the order.
 
-### Rounding and leftover cents
+### [Rounding and leftover cents](2026-12-24-002-cost-split.md) ✅
 - Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md)
   (002-001).
 - Each share is rounded down once; the leftover cents go one at a time down a
