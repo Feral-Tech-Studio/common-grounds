@@ -12,7 +12,7 @@ tags: [platform]
 
 ## Context
 
-Common Grounds needs a front end, a backend and a pricing engine shared by both,
+Common Grounds needs a frontend, a backend and a pricing engine shared by both,
 plus the repository scripts of [ADR-002](2026-12-21-002-check-adrs-in-ci.md) and
 [ADR-003](2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md),
 which need a YAML parser.
@@ -25,7 +25,7 @@ cheap to maintain and keep the pricing engine free of I/O and unpublished.
 ### Layout
 
 ```
-apps/web            front end
+apps/web            frontend
 apps/api            backend
 packages/pricing    pricing engine, pure TypeScript, no I/O
 scripts/            repository scripts
@@ -68,7 +68,7 @@ docs/
 
 ## Consequences
 
-- One pull request changes pricing, backend and front end together.
+- One pull request changes pricing, backend and frontend together.
 - pnpm blocks undeclared imports, and can block install scripts and delay new
   releases against supply-chain attacks.
 - mise must be installed first.

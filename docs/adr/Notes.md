@@ -53,7 +53,7 @@ Accepted on 2026-12-23; split from ADR-004.
 - Roles: **owner**, **editor**, **participant**, **viewer**. What each one may do
   is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
 - Each card has an owner; the API checks ownership on every change.
-- Authorization is always enforced in the API; the front end only hides controls.
+- Authorization is always enforced in the API; the frontend only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
   resource type; external authorization service (overkill here).
 - See open question 1 in [Planned.md](Planned.md#open-questions).
@@ -68,7 +68,7 @@ Accepted on 2026-12-23; split from ADR-004.
   (cookie lifetime, recovery). See open question 1 in [Planned.md](Planned.md#open-questions).
 
 ### Host on Railway with Postgres
-- Railway Hobby (~US$ 5/month, fee counts toward usage): API, front end and
+- Railway Hobby (~US$ 5/month, fee counts toward usage): API, frontend and
   Postgres together, Cloudflare in front (free CDN, TLS, domain).
 - Rejected: Supabase Free + Vercel (US$ 0, but free projects pause after a week
   of low activity, and orders are roughly monthly; paid plan from US$ 25/month);
@@ -83,7 +83,7 @@ Accepted on 2026-12-23; split from ADR-004.
 
 ### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
-- Runs in the front end (instant preview) and in the backend (authoritative
+- Runs in the frontend (instant preview) and in the backend (authoritative
   total).
 - Unit and property-based tests (fast-check).
 
@@ -102,7 +102,7 @@ Accepted on 2026-12-23; split from ADR-004.
 - Typed queries, migrations versioned in the repository and run on deploy.
 - Alternatives: Prisma, Kysely, raw SQL.
 
-### Front end framework
+### Frontend framework
 - Single-page PWA at first; installable on phones, read-only offline.
 - Must allow server or build-time rendering per route later, such as a public
   menu (ADR-005). Candidates: React Router in framework mode (mature),
@@ -155,7 +155,7 @@ Accepted on 2026-12-23; split from ADR-004.
 ### Observability
 - OpenTelemetry in the backend (vendor-neutral).
 - Grafana Cloud Free: metrics, logs (Loki) and traces (Tempo); 14-day retention.
-- Sentry Developer (free: 5k errors/month, 1 user) for front and back end errors,
+- Sentry Developer (free: 5k errors/month, 1 user) for frontend and backend errors,
   with source maps and release tags.
 - Structured JSON logs (pino) with a request ID shared by logs, traces and Sentry.
 - Health check plus a free uptime monitor.
@@ -182,7 +182,7 @@ Accepted on 2026-12-23; split from ADR-004.
 - See open question 3 in [Planned.md](Planned.md#open-questions).
 
 ### Pix with key and QR code
-- Generate the Pix "copia e cola" payload and QR code in the front end; no bank
+- Generate the Pix "copia e cola" payload and QR code in the frontend; no bank
   integration. The amount is a domain rule: see [Amount charged in each person's Pix code](../domain/Notes.md#amount-charged-in-each-persons-pix-code).
 - Settle: where the Pix key is stored and who can see it (security).
 

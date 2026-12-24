@@ -58,11 +58,11 @@ the same order.
 | | Identity of guests who join by link | access, domain | MVP | M2 | |
 | | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
 | | Invite links with role, expiry and revocation | access | MVP | M2 | |
-| | Pricing engine as an isolated package, run in front and back end | platform, domain, quality | MVP | M3 | |
+| | Pricing engine as an isolated package, run in frontend and backend | platform, domain, quality | MVP | M3 | |
 | | Authentication library: Better Auth | access, platform | MVP | M3 | |
 | | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
 | | ORM and migrations: Drizzle | platform | MVP | M3 | |
-| | Front end framework | platform, ux | MVP | M3 | |
+| | Frontend framework | platform, ux | MVP | M3 | |
 | | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
@@ -95,11 +95,11 @@ the same order.
 | Language | TypeScript, ES modules |
 | Runtime | Node.js 26 (Active LTS), installed with mise |
 | Monorepo | pnpm 12 workspaces (ADR-004) |
-| Front end | PWA, per-route server rendering possible later (ADR-005): React Router framework mode or TanStack Start |
+| Frontend | PWA, per-route server rendering possible later (ADR-005): React Router framework mode or TanStack Start |
 | Backend | Hono (or Fastify) on Node |
 | Database | Postgres on Railway + Drizzle |
 | Auth | Better Auth (magic link + Google, guest accounts) |
-| Validation | Zod, shared between front and back end |
+| Validation | Zod, shared between frontend and backend |
 | Tests | Vitest, fast-check, Testcontainers, Playwright |
 | Hosting | Railway (~US$ 5/month) + Cloudflare |
 | Observability | OpenTelemetry, Grafana Cloud Free, Sentry Developer |

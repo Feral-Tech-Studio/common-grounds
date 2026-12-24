@@ -12,7 +12,7 @@ tags: [platform]
 
 ## Context
 
-Common Grounds needs a front end and a backend
+Common Grounds needs a frontend and a backend
 ([ADR-004](2026-12-22-004-typescript-monorepo-with-pnpm-workspaces.md)). A
 mobile app, roaster integrations and public pages found by search engines may
 come later.
@@ -23,9 +23,9 @@ come later.
   the only way to the data, for every client.
 - The web client starts as an installable single-page PWA.
 
-Server or build-time rendering can be switched on per route later, so the front
-end framework must allow it. Pages load their data per route through the API,
-and browser-only features run only in the browser.
+Server or build-time rendering can be switched on per route later, so the
+frontend framework must allow it. Pages load their data per route through the
+API, and browser-only features run only in the browser.
 
 ## Alternatives considered
 
