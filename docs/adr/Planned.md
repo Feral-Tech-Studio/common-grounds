@@ -28,9 +28,6 @@ rules) are defined in
 
 - **ADR:** an architecture decision, recorded in `docs/adr/`.
 - Planned ADRs have no number; each gets the next free one when written.
-- Suggested area tags (free-form, primary first): `process`, `documentation`,
-  `domain`, `access`, `platform`, `quality`, `privacy`, `security`, `cost`,
-  `ux`.
 
 ## Milestones
 

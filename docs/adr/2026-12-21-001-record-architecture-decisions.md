@@ -41,7 +41,10 @@ YAML front matter, readable by tooling:
 | `date` | Creation date (`YYYY-MM-DD`) |
 | `supersedes` | IDs of ADRs this one replaces |
 | `superseded_by` | ID of the replacing ADR, or `null` |
-| `tags` | Free-form labels, such as `domain`, `security`, `infra` |
+| `tags` | Free-form labels, primary first |
+
+Suggested tags: `process`, `documentation`, `domain`, `access`, `platform`,
+`quality`, `privacy`, `security`, `cost`, `ux`.
 
 ### Body
 
