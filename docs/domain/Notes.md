@@ -80,6 +80,8 @@ working notes, not a domain document.
   them, from issued onward, but not each person's amounts or payment status.
 - The same whether they are the real roaster or an organizer managing them for
   an external roaster; no separate term.
+- Roaster label per personal order: custom if set, else anonymous (A, A-2);
+  names only by choice; locked at issued like the rest of the card.
 
 ### Subgroups and who pays
 - A card has a card holder and optional other people: invited members or

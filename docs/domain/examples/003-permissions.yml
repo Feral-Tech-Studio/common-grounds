@@ -53,6 +53,9 @@
     - { input: { role: member, action: edit another member's personal order }, result: { access: denied } }
     - { input: { role: member, action: add a personal order by name }, result: { access: denied } }
     - { input: { role: member, action: invite a member }, result: { access: denied } }
+    - { input: { role: member, action: set their own roaster label }, result: { access: allowed } }
+    - { input: { role: member, action: set the card holder's roaster label }, result: { access: denied } }
+    - { input: { role: card holder, action: set the roaster label of a personal order on their card }, result: { access: allowed } }
 003-004:
   columns:
     - { label: State, path: input.state }
@@ -61,6 +64,7 @@
     - { label: Access, path: result.access }
   examples:
     - { input: { state: open, role: card holder, action: edit their own card }, result: { access: allowed } }
+    - { input: { state: issued, role: member, action: set their own roaster label }, result: { access: denied } }
     - { input: { state: issued, role: card holder, action: edit their own card }, result: { access: denied } }
     - { input: { state: issued, role: editor, action: edit any card }, result: { access: denied } }
     - { input: { state: issued, role: owner, action: invite a card holder }, result: { access: denied } }
@@ -140,3 +144,4 @@
     - { input: { state: issued, role: viewer, action: see the consolidated order }, result: { access: denied } }
     - { input: { state: issued, role: owner, action: see the people and their amounts }, result: { access: denied } }
     - { input: { state: issued, role: owner, action: see the payment status }, result: { access: denied } }
+    - { input: { state: issued, role: owner, action: see the roaster labels }, result: { access: allowed } }

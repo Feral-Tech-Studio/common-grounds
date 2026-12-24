@@ -48,6 +48,9 @@ Group order
   relative who does not use the app).
 - **Personal order:** what one person orders in the group order.
 - **Line:** one coffee, bag size, quantity and grind in a personal order.
+- **Roaster label:** how a personal order is shown to the roaster: a custom
+  label, such as "Koala", or else an anonymous one, such as A or A-2. Never a
+  name unless someone sets it as their label.
 - **Bill:** what one payer owes: the card holder's bill covers the personal
   orders charged to them; a subgroup member who pays their own has their own
   bill. Status: unpaid, sent (the payer reports it), received (the owner or an
