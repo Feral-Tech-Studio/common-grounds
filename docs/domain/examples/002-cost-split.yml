@@ -4,6 +4,7 @@
     - { label: B, path: input.people.B, format: lines }
     - { label: C, path: input.people.C, format: lines }
     - { label: Subgroup members, path: input.members }
+    - { label: Join order, path: input.joined }
     - { label: Delivery fee, path: input.delivery, format: cents }
     - { label: Total, path: result.total, format: cents }
     - { label: A rounded down, path: result.rounded.A, format: cents }
@@ -47,6 +48,12 @@
         members: [C]
         delivery: 800
       result: { total: 24425, shares: { A: 14442, B: 4992, C: 4991 }, rounded: { A: 14441, B: 4991, C: 4991 }, leftover: 2 }
+    - description: equal shares, no subgroup, earliest join first
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 250, bags: 1 }], B: [{ grams: 250, bags: 1 }], C: [{ grams: 250, bags: 1 }] }
+        joined: [C, A, B]
+      result: { total: 8599, shares: { A: 2866, B: 2866, C: 2867 }, rounded: { A: 2866, B: 2866, C: 2866 }, leftover: 1 }
 002-002:
   columns:
     - { label: A, path: input.people.A, format: lines }

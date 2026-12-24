@@ -44,7 +44,8 @@ working notes, not a domain document.
 - Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md)
   (002-001).
 - Each share is rounded down once; the leftover cents go one at a time down a
-  list: larger share first, then people outside subgroups, then random.
+  list: larger share first, then people outside subgroups, then earliest
+  join; at most one cent per person.
 
 ### [What each role can do](2026-12-24-003-permissions.md) ✅
 - Written as [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md); it
