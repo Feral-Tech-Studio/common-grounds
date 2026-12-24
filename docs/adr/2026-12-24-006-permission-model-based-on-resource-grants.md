@@ -1,7 +1,7 @@
 ---
 id: ADR-006
 title: Permission model based on resource grants
-status: proposed
+status: accepted
 date: 2026-12-24
 supersedes: []
 superseded_by: null

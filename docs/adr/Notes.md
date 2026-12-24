@@ -51,8 +51,8 @@ Accepted on 2026-12-23; split from ADR-004.
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
-### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) 📝
-Proposed on 2026-12-24.
+### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) ✅
+Accepted on 2026-12-24.
 - Generic `grants` table: resource type (group order, card, menu, pricing
   rules) × resource ID × user × role. Invite links create grants on join.
 - Cards are resources; one owner per resource; `public` flag on menus and
