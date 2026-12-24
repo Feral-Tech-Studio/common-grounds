@@ -17,8 +17,7 @@ ADR in [Notes.md](Notes.md). Domain rules are planned in
 | DR-01 | ✅ Written, [001 pricing](../domain/2026-12-23-001-pricing.md) |
 | DR-02 to DR-09 | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
 
-**Next:** the ADR-003 scripts (`domain:check`, `domain:render`), due with the
-first domain document, then the M2 decisions.
+**Next:** the M2 decisions.
 
 ## Conventions
 
@@ -83,22 +82,12 @@ the same order.
 
 ## Open questions
 
-### Process
-
-1. **Package manager:** settled on 2026-12-22 in ADR-004: pnpm, installed with
-   mise.
-2. **Example coverage (ADR-003):** settled on 2026-12-21: coverage applies only
-   to documents with examples (pricing, cost split, permissions). Rule IDs are
-   `NNN-RRR`, in each rule's heading (revised 2026-12-23).
-
-### Design
-
-3. **Revoking an invite link:** do guests who already joined lose access? This
+1. **Revoking an invite link:** do guests who already joined lose access? This
    decides whether the grant belongs to the link or to the guest. Settle ADR-006,
    ADR-007 and ADR-009 together.
-4. **Card codes:** they are short, appear in links and persist across orders.
+2. **Card codes:** they are short, appear in links and persist across orders.
    Should ADR-019 state that a code only identifies and never grants access?
-5. **Phase of backups and rate limiting:** both are planned for v2 (ADR-026 and
+3. **Phase of backups and rate limiting:** both are planned for v2 (ADR-026 and
    ADR-024), but the MVP already has real orders and public links. Move backups
    and the rate limiting of login and invite links to the MVP?
 

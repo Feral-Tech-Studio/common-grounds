@@ -26,8 +26,9 @@ Accepted on 2026-12-21.
 - Examples in YAML, grouped by rule, read by the tests; one generated table per
   rule, with optional `columns` and `format`.
 - Example coverage only for documents with examples.
-- `domain:check` and `domain:render` built with the first domain document,
-  [001 pricing](../domain/2026-12-23-001-pricing.md).
+- `pnpm domain:check` and `pnpm domain:render` built on 2026-12-23 with the
+  first domain document, [001 pricing](../domain/2026-12-23-001-pricing.md);
+  run locally until CI exists (ADR-017).
 
 ### [ADR-004 — TypeScript monorepo with pnpm workspaces](2026-12-22-004-typescript-monorepo-with-pnpm-workspaces.md) ✅
 Accepted on 2026-12-22.
@@ -52,7 +53,7 @@ Accepted on 2026-12-22.
 - Authorization is always enforced in the API; the front end only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
   resource type; external authorization service (overkill here).
-- See open question 3 in [Planned.md](Planned.md#open-questions).
+- See open question 1 in [Planned.md](Planned.md#open-questions).
 
 ### ADR-007 — Identity of guests who join by link
 - A guest opens an invite link, enters a name and gets a lightweight guest
@@ -61,7 +62,7 @@ Accepted on 2026-12-22.
 - Example: a participant's relative gets a link and places their own order, or the
   participant orders for them inside their subgroup.
 - Settle: whether some links require email; how a guest session is kept
-  (cookie lifetime, recovery). See open question 3 in [Planned.md](Planned.md#open-questions).
+  (cookie lifetime, recovery). See open question 1 in [Planned.md](Planned.md#open-questions).
 
 ### ADR-008 — Host on Railway with Postgres
 - Railway Hobby (~US$ 5/month, fee counts toward usage): API, front end and
@@ -75,7 +76,7 @@ Accepted on 2026-12-22.
 ### ADR-009 — Invite links with role, expiry and revocation
 - Invite links are grants tied to a token, with a role and an optional expiry.
 - The owner can revoke them at any time.
-- See open question 3 in [Planned.md](Planned.md#open-questions).
+- See open question 1 in [Planned.md](Planned.md#open-questions).
 
 ### ADR-010 — Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
@@ -146,7 +147,7 @@ Accepted on 2026-12-22.
 - 5-character codes from an alphabet without ambiguous characters
   (no O/0, I/1/L), separate from internal database IDs.
 - Used in links, share messages and imports.
-- See open question 4 in [Planned.md](Planned.md#open-questions) and [DR-06](../domain/Notes.md#dr-06--card-codes-kept-across-orders).
+- See open question 2 in [Planned.md](Planned.md#open-questions) and [DR-06](../domain/Notes.md#dr-06--card-codes-kept-across-orders).
 
 ### ADR-020 — Observability
 - OpenTelemetry in the backend (vendor-neutral).
@@ -175,7 +176,7 @@ Accepted on 2026-12-22.
 - `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for
   rate limiting (login and invite links).
 - Add Redis only when there is a concrete need, recorded in a new ADR.
-- See open question 5 in [Planned.md](Planned.md#open-questions).
+- See open question 3 in [Planned.md](Planned.md#open-questions).
 
 ### ADR-025 — Pix with key and QR code
 - Generate the Pix "copia e cola" payload and QR code in the front end; no bank
@@ -185,7 +186,7 @@ Accepted on 2026-12-22.
 ### ADR-026 — Backups and restore testing
 - Automatic Postgres backups and a documented restore test, repeated
   periodically.
-- See open question 5 in [Planned.md](Planned.md#open-questions).
+- See open question 3 in [Planned.md](Planned.md#open-questions).
 
 ### ADR-027 — Live updates
 - Start with polling (every 10–20 s). Later, Server-Sent Events: writes stay on
