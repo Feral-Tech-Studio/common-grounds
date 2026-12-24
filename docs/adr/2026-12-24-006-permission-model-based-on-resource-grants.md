@@ -24,9 +24,11 @@ how the API stores and checks it. The API is the only way to the data
 
 ## Decision
 
-- A generic **`grants` table**: resource type × resource ID × user × role.
-  Resource types: group order, card, menu, pricing rules. Roles: owner,
-  editor, viewer, card holder, member.
+- A generic **`grants` table**: resource × user × role. Resource types:
+  group order, card, menu, pricing rules. Roles: owner, editor, viewer, card
+  holder, member.
+- **One foreign key column per resource type** in `grants`, with a check
+  that exactly one is set. Deleting a resource deletes its grants.
 - The principal is always a **user**, guests included. An invite link is not a
   grant: joining by link creates a grant for the person who joins, so
   revoking a link only stops new joins.
@@ -54,6 +56,10 @@ how the API stores and checks it. The API is the only way to the data
 - **Roles hard-coded per resource type**, such as an `owner_id` and an
   `editors` column on each table. Simple at first, but every sharing feature
   is built again for each resource.
+- **A resource type and ID pair** in `grants`. No foreign keys: deleting a
+  resource leaves its grants behind unless code removes them.
+- **A shared `resources` table** that every resource and grant points to.
+  Consistent too, but every resource needs an extra row and a join.
 - **External authorization service**, such as OpenFGA or SpiceDB. Another
   service to run and keep in sync, for a handful of resource types.
 
@@ -66,3 +72,10 @@ how the API stores and checks it. The API is the only way to the data
   reads the resource, not only the grant.
 - Every list query must filter by grants; a missed filter leaks data. The
   module provides the filtered queries, and integration tests cover them.
+- A new resource type adds a column to `grants` and changes its check.
+
+## History
+
+- 2026-12-24 — One foreign key column per resource type instead of a
+  resource type and ID pair, so the database keeps grants consistent with
+  their resources.

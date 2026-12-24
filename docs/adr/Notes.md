@@ -53,8 +53,9 @@ Accepted on 2026-12-23; split from ADR-004.
 
 ### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) ✅
 Accepted on 2026-12-24.
-- Generic `grants` table: resource type (group order, card, menu, pricing
-  rules) × resource ID × user × role. Invite links create grants on join.
+- Generic `grants` table: resource (group order, card, menu, pricing rules)
+  × user × role, one foreign key column per resource type. Invite links
+  create grants on join.
 - Cards are resources; one owner per resource; `public` flag on menus and
   pricing rules only.
 - One authorization module in the API, deny by default, tested against the
