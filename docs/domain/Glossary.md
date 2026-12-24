@@ -48,14 +48,19 @@ Group order
   relative who does not use the app).
 - **Personal order:** what one person orders in the group order.
 - **Line:** one coffee, bag size, quantity and grind in a personal order.
+- **Bill:** what one payer owes: the card holder's bill covers the personal
+  orders charged to them; a subgroup member who pays their own has their own
+  bill. Status: unpaid, sent (the payer reports it), received (the owner or an
+  editor confirms).
 
 ## Roles
 
 Granted per resource. A role includes everything the roles it lists can do.
 
 - **Owner:** everything, including managing grants. Includes editor.
-- **Editor:** edits the resource; in a group order, edits all cards and
-  invites card holders. Includes viewer.
+- **Editor:** edits the resource. In a group order, a co-organizer: everything
+  the owner does except managing the owner's and editors' grants, downgrading
+  people and deleting the group order. Includes viewer.
 - **Viewer:** reads the resource only.
 - **Card holder** (group orders only): edits only their own card, all its
   personal orders included. May add personal orders for other people, and

@@ -70,7 +70,7 @@ the same order.
 | | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
 | | Testing strategy | quality, access | MVP | M3 | |
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| | Snapshot pricing rules and menu when a group order is closed | platform, domain | MVP | M4 | |
+| | Snapshot pricing rules and menu when a group order is issued | platform, domain | MVP | M4 | |
 | | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
@@ -83,9 +83,9 @@ the same order.
 
 ## Open questions
 
-1. **Revoking an invite link:** do guests who already joined lose access? This
-   decides whether the grant belongs to the link or to the guest. Settle the
-   permission model, guest identity and invite link ADRs together.
+1. **Revoking an invite link:** settled on 2026-12-24. Joining gives the person
+   their own grant; revoking the link only stops new joins. Removing someone
+   is a separate action.
 2. **Card codes:** they are short, appear in links and persist across group orders.
    Should the public codes ADR state that a code only identifies and never grants access?
 3. **Phase of backups and rate limiting:** both are planned for v2 (backups ADR

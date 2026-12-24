@@ -52,12 +52,14 @@ Accepted on 2026-12-23; split from ADR-004.
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
 ### Permission model based on resource grants
-- Generic `grants` table: resource type (group order, menu, pricing
-  rules) ×
-  resource ID × principal (user or invite link) × role.
+- Generic `grants` table: resource type (group order, card, menu, pricing
+  rules) × resource ID × principal (user or invite link) × role.
+- Card holder and member grants are on the card, and let them view its group
+  order. A member's grant covers only their own personal order.
+- Public resources: a `public` flag on the resource, not a grant; anyone may
+  read it, and it is listed and searchable.
 - Roles: **owner**, **editor**, **viewer**, **card holder**, **member**. What
-  each one may do
-  is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
+  each one may do is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
 - Authorization, as the role rules define it, is always enforced in the API;
   the frontend only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
@@ -77,15 +79,16 @@ Accepted on 2026-12-23; split from ADR-004.
 - Railway Hobby (~US$ 5/month, fee counts toward usage): API, frontend and
   Postgres together, Cloudflare in front (free CDN, TLS, domain).
 - Rejected: Supabase Free + Vercel (US$ 0, but free projects pause after a week
-  of low activity, and group orders are roughly monthly; paid plan from US$ 25/month);
+  of low activity, and group orders are roughly monthly; paid plan from
+  US$ 25/month);
   Neon + Cloudflare (free, no pause, more pieces to run).
 - Consequences: auth, permissions and live updates are built in the backend;
   standard Postgres and Docker reduce lock-in.
 
 ### Invite links with role, expiry and revocation
 - Invite links are grants tied to a token, with a role and an optional expiry.
-- The owner can revoke them at any time.
-- See open question 1 in [Planned.md](Planned.md#open-questions).
+- The owner can revoke them at any time. Joining gives the person their own
+  grant, so revoking a link only stops new joins (open question 1, settled).
 
 ### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
@@ -146,11 +149,11 @@ Accepted on 2026-12-23; split from ADR-004.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
-### Snapshot pricing rules and menu when a group order is closed
-- When a group order is closed, it keeps a snapshot of the pricing rules and the menu
-  entries it used. Later changes by the roaster do not affect closed group orders.
-- Settle: snapshot on close only, or also when a group order is created; how to show
-  "prices changed since you joined" for open group orders.
+### Snapshot pricing rules and menu when a group order is issued
+- When a group order is issued, it keeps a snapshot of the pricing rules and
+  the menu entries it used. Later changes by the roaster do not affect it.
+- Settle: snapshot on issue only, or also when a group order is created; how
+  to show "prices changed since you joined" for open group orders.
 
 ### Short public codes, separate from internal IDs
 - 5-character codes from an alphabet without ambiguous characters

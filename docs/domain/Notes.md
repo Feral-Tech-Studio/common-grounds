@@ -48,11 +48,28 @@ working notes, not a domain document.
 
 ### What each role can do
 - **Owner:** everything, including managing grants.
-- **Editor:** edits the resource and all cards.
+- **Editor:** edits the resource; in a group order, a co-organizer: everything
+  the owner does except managing the owner's and editors' grants, downgrading
+  people and deleting the group order.
 - **Card holder:** edits only their own card, all its personal orders included;
   adds personal orders for other people and invites members.
 - **Member:** edits only their own personal order.
 - **Viewer:** read only.
+- Removing people: the owner and editors may remove card holders from the
+  group order; a card holder may remove their card's members. The owner may
+  downgrade an editor to card holder or viewer, or remove them.
+- Card holders can be removed only while the group order is open; removing
+  one deletes their card, its personal orders and its grants. After that,
+  the card's people keep access to it.
+- Group orders are never public; only menus and pricing rules can be.
+- One owner per resource. The owner may transfer ownership to an editor or,
+  in a group order, a card holder. The former owner becomes an editor and
+  keeps their card; the transfer may instead remove them and their card, while
+  the group order is open.
+- People in a group order see the menu and pricing rules it uses, as of its
+  snapshot, without a grant on them.
+- Examples: a permission matrix, every role × every action → allowed or
+  denied, also read by the integration tests.
 
 ### Subgroups and who pays
 - A card has a card holder and optional other people: invited members or
@@ -61,11 +78,22 @@ working notes, not a domain document.
   and paid flag) or is charged to the card holder.
 - To the organizer, who pays within a card makes no difference; the split
   still shows each person's amount.
+- A **bill** per payer: the card holder's covers the personal orders charged
+  to them; a member paying their own has their own. Paid flag per bill,
+  delivered flag per personal order. Bill status: **unpaid** → **sent** (the
+  payer reports it) → **received** (the owner or an editor confirms, at any
+  time). No payment processing: the statuses are just records.
+- Payment status is visible only to the owner, editors, the card holder (whole
+  card) and each person (their own). Amounts are visible to everyone.
 
 ### Group order lifecycle
 - Grind per line: whole bean or ground; the same coffee can appear on two lines.
-- Group orders are open or closed; closed ones are locked except for paid flags and
-  keep the prices they were closed with (snapshot ADR).
+- States: **open** → **issued** (sent to the roaster; cards locked, prices
+  frozen: the snapshot ADR moves from close to issue) → **received** (the
+  roaster delivers everything to one address) → **closed** (manual action,
+  suggested once received and every card is paid; allowed with unpaid cards).
+  **Cancelled** from open, issued or received.
+- Paid flags stay editable after closing.
 - Group orders can be duplicated; the new one keeps the people and their codes.
 
 ### Card codes kept across group orders
