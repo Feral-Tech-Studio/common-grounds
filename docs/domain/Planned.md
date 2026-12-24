@@ -29,9 +29,9 @@ Sorted by milestone, then in the order to write them.
 | 001 | Bag and per-kg prices, delivery fee | [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md) | MVP | M2 | ✅ Written |
 | 002 | Cost-split modes | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
 | 002 | Rounding and leftover cents | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
-| | What each role can do; card holders edit only their own card, members only their own personal order | `permissions.md` | MVP | M2 | |
+| 003 | What each role can do; card holders edit only their own card, members only their own personal order | [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md) | MVP | M2 | ✅ Written |
+| 003 | What roasters can see | [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md) | MVP | M2 | ✅ Written |
 | | Subgroups and who pays | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M4 | |
-| | Group order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
+| | Group order lifecycle: open, issued, received, closed, cancelled; duplicated; grind per line | `orders.md` | MVP | M4 | |
 | | Card codes kept across group orders | `orders.md` | MVP | M4 | |
-| | What roasters can see | `permissions.md` | v2 | M5 | |
 | | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |

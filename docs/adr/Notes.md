@@ -51,20 +51,14 @@ Accepted on 2026-12-23; split from ADR-004.
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
-### Permission model based on resource grants
+### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) 📝
+Proposed on 2026-12-24.
 - Generic `grants` table: resource type (group order, card, menu, pricing
-  rules) × resource ID × principal (user or invite link) × role.
-- Card holder and member grants are on the card, and let them view its group
-  order. A member's grant covers only their own personal order.
-- Public resources: a `public` flag on the resource, not a grant; anyone may
-  read it, and it is listed and searchable.
-- Roles: **owner**, **editor**, **viewer**, **card holder**, **member**. What
-  each one may do is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
-- Authorization, as the role rules define it, is always enforced in the API;
-  the frontend only hides controls.
-- Alternatives: Supabase-style row-level security only; hard-coded roles per
-  resource type; external authorization service (overkill here).
-- See open question 1 in [Planned.md](Planned.md#open-questions).
+  rules) × resource ID × user × role. Invite links create grants on join.
+- Cards are resources; one owner per resource; `public` flag on menus and
+  pricing rules only.
+- One authorization module in the API, deny by default, tested against the
+  permission matrix of [003 — Permissions](../domain/2026-12-24-003-permissions.md).
 
 ### Identity of guests who join by link
 - A guest opens an invite link, enters a name and gets a lightweight guest
@@ -161,6 +155,10 @@ Accepted on 2026-12-23; split from ADR-004.
 - Used in links, share messages and imports.
 - See open question 2 in [Planned.md](Planned.md#open-questions) and [Card codes kept across group orders](../domain/Notes.md#card-codes-kept-across-group-orders).
 
+### Keeping personal data from roasters
+- How the API keeps the personal data of the people in a group order out of what roasters receive,
+  and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
+
 ### Observability
 - OpenTelemetry in the backend (vendor-neutral).
 - Grafana Cloud Free: metrics, logs (Loki) and traces (Tempo); 14-day retention.
@@ -179,10 +177,6 @@ Accepted on 2026-12-23; split from ADR-004.
 ### Compatibility with v1 `CAFE:` codes
 - Import v1 share codes (person, order, catalog, prices, all orders) as a
   migration path.
-
-### Keeping personal data from roasters
-- How the API keeps the personal data of the people in a group order out of what roasters receive,
-  and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
 
 ### Postgres instead of Redis
 - `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for

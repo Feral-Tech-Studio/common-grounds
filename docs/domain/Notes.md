@@ -46,7 +46,9 @@ working notes, not a domain document.
 - Each share is rounded down once; the leftover cents go one at a time down a
   list: larger share first, then people outside subgroups, then random.
 
-### What each role can do
+### [What each role can do](2026-12-24-003-permissions.md) ✅
+- Written as [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md); it
+  wins if the two differ.
 - **Owner:** everything, including managing grants.
 - **Editor:** edits the resource; in a group order, a co-organizer: everything
   the owner does except managing the owner's and editors' grants, downgrading
@@ -70,6 +72,14 @@ working notes, not a domain document.
   snapshot, without a grant on them.
 - Examples: a permission matrix, every role × every action → allowed or
   denied, also read by the integration tests.
+
+### [What roasters can see](2026-12-24-003-permissions.md) ✅
+- Written as rule 003-009; it wins if the two differ.
+- The owner and editors of a menu and pricing rules see the consolidated group
+  order (coffees, quantities, grind, delivery) of every group order that uses
+  them, from issued onward, but not each person's amounts or payment status.
+- The same whether they are the real roaster or an organizer managing them for
+  an external roaster; no separate term.
 
 ### Subgroups and who pays
 - A card has a card holder and optional other people: invited members or
@@ -98,10 +108,6 @@ working notes, not a domain document.
 
 ### Card codes kept across group orders
 - A person keeps their card code across group orders. The code format is in the public codes ADR.
-
-### What roasters can see
-- Roasters see the consolidated group order (coffees, quantities, grind, delivery)
-  but not each person's amounts or payment status.
 
 ### Amount charged in each person's Pix code
 - Each person's Pix code carries the amount they owe.

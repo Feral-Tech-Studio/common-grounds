@@ -4,7 +4,7 @@
 > broader picture. The written ADRs, domain documents, domain rules and their
 > examples are what counts.
 
-Working notes to resume the architecture work later. Last updated: 2026-12-23.
+Working notes to resume the architecture work later. Last updated: 2026-12-24.
 Ideas not planned yet are kept in [Backlog.md](../Backlog.md); notes for each
 ADR in [Notes.md](Notes.md). Domain rules are planned in
 [docs/domain/Planned.md](../domain/Planned.md).
@@ -18,6 +18,7 @@ ADR in [Notes.md](Notes.md). Domain rules are planned in
 | ADR-003 — Domain rules as living docs with shared, tested examples | ✅ Written (`accepted`) |
 | ADR-004 — TypeScript monorepo with pnpm workspaces | ✅ Written (`accepted`) |
 | ADR-005 — Web client and HTTP API | ✅ Written (`accepted`) |
+| ADR-006 — Permission model based on resource grants | 📝 Written (`proposed`) |
 | Other ADRs | ⏳ Planned, listed below |
 | Domain document 001 — Pricing | ✅ Written, [001 pricing](../domain/2026-12-23-001-pricing.md) |
 | Other domain rules | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
@@ -42,7 +43,7 @@ rules) are defined in
 | M2 — Core decisions | Money, permissions, guest identity, invite links and hosting, plus the pricing and split rules |
 | M3 — Thin slice | One flow working end to end: a guest joins by link, orders and sees their amount |
 | M4 — Rest of the MVP | Everything else in the MVP, each ADR written when its decision comes up |
-| M5 — v2 | Roaster access, Pix, v1 import, operations |
+| M5 — v2 | Pix, v1 import, operations |
 | M6 — v3 | Live updates |
 
 ## Full list
@@ -58,7 +59,7 @@ the same order.
 | ADR-004 | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
 | ADR-005 | Web client and HTTP API | platform | MVP | M1 | ✅ Accepted |
 | | Money in integer cents | platform, domain | MVP | M2 | |
-| | Permission model based on resource grants | access, platform | MVP | M2 | |
+| ADR-006 | Permission model based on resource grants | access, platform | MVP | M2 | 📝 Proposed |
 | | Identity of guests who join by link | access, domain | MVP | M2 | |
 | | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
 | | Invite links with role, expiry and revocation | access | MVP | M2 | |
@@ -72,10 +73,10 @@ the same order.
 | | CI/CD and preview environments | quality, platform | MVP | M3 | |
 | | Snapshot pricing rules and menu when a group order is issued | platform, domain | MVP | M4 | |
 | | Short public codes, separate from internal IDs | platform, domain | MVP | M4 | |
+| | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
 | | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
 | | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
 | | Compatibility with v1 `CAFE:` codes | domain | v2 | M5 | |
-| | Keeping personal data from roasters (privacy and LGPD) | privacy, access | v2 | M5 | |
 | | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | v2 | M5 | |
 | | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
 | | Backups and restore testing | quality | v2 | M5 | |

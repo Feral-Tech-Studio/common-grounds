@@ -1,0 +1,142 @@
+003-001:
+  columns:
+    - { label: Resource, path: input.resource }
+    - { label: Public, path: input.public }
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { resource: menu, role: owner, action: delete }, result: { access: allowed } }
+    - { input: { resource: menu, role: owner, action: manage grants }, result: { access: allowed } }
+    - { input: { resource: menu, role: editor, action: edit }, result: { access: allowed } }
+    - { input: { resource: menu, role: editor, action: manage grants }, result: { access: denied } }
+    - { input: { resource: menu, role: editor, action: delete }, result: { access: denied } }
+    - { input: { resource: pricing rules, role: editor, action: edit }, result: { access: allowed } }
+    - { input: { resource: pricing rules, role: viewer, action: read }, result: { access: allowed } }
+    - { input: { resource: pricing rules, role: viewer, action: edit }, result: { access: denied } }
+    - { input: { resource: menu, public: true, role: none, action: read }, result: { access: allowed } }
+    - { input: { resource: menu, public: true, role: none, action: edit }, result: { access: denied } }
+    - { input: { resource: menu, public: false, role: none, action: read }, result: { access: denied } }
+003-002:
+  columns:
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { role: owner, action: delete the group order }, result: { access: allowed } }
+    - { input: { role: owner, action: invite an editor }, result: { access: allowed } }
+    - { input: { role: editor, action: invite a card holder }, result: { access: allowed } }
+    - { input: { role: editor, action: invite a viewer }, result: { access: allowed } }
+    - { input: { role: editor, action: invite an editor }, result: { access: denied } }
+    - { input: { role: editor, action: delete the group order }, result: { access: denied } }
+    - { input: { role: viewer, action: read the group order }, result: { access: allowed } }
+    - { input: { role: viewer, action: invite a card holder }, result: { access: denied } }
+    - { input: { role: card holder, action: read the group order }, result: { access: allowed } }
+    - { input: { role: card holder, action: invite a card holder }, result: { access: denied } }
+    - { input: { role: member, action: read the group order }, result: { access: allowed } }
+    - { input: { role: none, action: read the group order }, result: { access: denied } }
+003-003:
+  columns:
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { role: editor, action: edit any card }, result: { access: allowed } }
+    - { input: { role: viewer, action: edit any card }, result: { access: denied } }
+    - { input: { role: card holder, action: edit their own personal order }, result: { access: allowed } }
+    - { input: { role: card holder, action: edit a member's personal order on their card }, result: { access: allowed } }
+    - { input: { role: card holder, action: add a personal order by name }, result: { access: allowed } }
+    - { input: { role: card holder, action: invite a member }, result: { access: allowed } }
+    - { input: { role: card holder, action: edit another card }, result: { access: denied } }
+    - { input: { role: member, action: edit their own personal order }, result: { access: allowed } }
+    - { input: { role: member, action: edit the card holder's personal order }, result: { access: denied } }
+    - { input: { role: member, action: edit another member's personal order }, result: { access: denied } }
+    - { input: { role: member, action: add a personal order by name }, result: { access: denied } }
+    - { input: { role: member, action: invite a member }, result: { access: denied } }
+003-004:
+  columns:
+    - { label: State, path: input.state }
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { state: open, role: card holder, action: edit their own card }, result: { access: allowed } }
+    - { input: { state: issued, role: card holder, action: edit their own card }, result: { access: denied } }
+    - { input: { state: issued, role: editor, action: edit any card }, result: { access: denied } }
+    - { input: { state: issued, role: owner, action: invite a card holder }, result: { access: denied } }
+    - { input: { state: received, role: editor, action: set a delivered flag }, result: { access: allowed } }
+    - { input: { state: closed, role: owner, action: set a bill status }, result: { access: allowed } }
+    - { input: { state: open, role: editor, action: issue the group order }, result: { access: allowed } }
+    - { input: { state: received, role: editor, action: close the group order }, result: { access: allowed } }
+    - { input: { state: issued, role: owner, action: cancel the group order }, result: { access: allowed } }
+    - { input: { state: received, role: card holder, action: close the group order }, result: { access: denied } }
+003-005:
+  columns:
+    - { label: State, path: input.state }
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { state: open, role: editor, action: remove a card holder }, result: { access: allowed } }
+    - { input: { state: issued, role: owner, action: remove a card holder }, result: { access: denied } }
+    - { input: { state: open, role: card holder, action: remove a member of their card }, result: { access: allowed } }
+    - { input: { state: open, role: card holder, action: remove a member of another card }, result: { access: denied } }
+    - { input: { state: open, role: member, action: remove a member }, result: { access: denied } }
+    - { input: { state: open, role: owner, action: downgrade an editor to card holder }, result: { access: allowed } }
+    - { input: { state: open, role: owner, action: downgrade an editor to viewer }, result: { access: allowed } }
+    - { input: { state: open, role: owner, action: remove an editor }, result: { access: allowed } }
+    - { input: { state: open, role: editor, action: downgrade an editor to viewer }, result: { access: denied } }
+003-006:
+  columns:
+    - { label: State, path: input.state }
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { state: open, role: owner, action: transfer to an editor }, result: { access: allowed } }
+    - { input: { state: issued, role: owner, action: transfer to a card holder }, result: { access: allowed } }
+    - { input: { state: open, role: owner, action: transfer to a viewer }, result: { access: denied } }
+    - { input: { state: open, role: editor, action: transfer to a card holder }, result: { access: denied } }
+    - { input: { state: open, role: owner, action: transfer and leave with their card }, result: { access: allowed } }
+    - { input: { state: issued, role: owner, action: transfer and leave with their card }, result: { access: denied } }
+003-007:
+  columns:
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { role: owner, action: set a bill to received }, result: { access: allowed } }
+    - { input: { role: editor, action: set a bill to unpaid }, result: { access: allowed } }
+    - { input: { role: card holder, action: set their own bill to sent }, result: { access: allowed } }
+    - { input: { role: card holder, action: set their own bill to received }, result: { access: denied } }
+    - { input: { role: member, action: set their own bill to sent }, result: { access: allowed } }
+    - { input: { role: card holder, action: set a delivered flag }, result: { access: denied } }
+    - { input: { role: editor, action: see any bill status }, result: { access: allowed } }
+    - { input: { role: card holder, action: see a bill status on their card }, result: { access: allowed } }
+    - { input: { role: card holder, action: see a bill status on another card }, result: { access: denied } }
+    - { input: { role: member, action: see their own bill status }, result: { access: allowed } }
+    - { input: { role: member, action: see the card holder's bill status }, result: { access: denied } }
+    - { input: { role: viewer, action: see any bill status }, result: { access: denied } }
+    - { input: { role: viewer, action: see the amounts }, result: { access: allowed } }
+003-008:
+  columns:
+    - { label: Role, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { role: member, action: read the group order's private menu }, result: { access: allowed } }
+    - { input: { role: card holder, action: read the group order's private pricing rules }, result: { access: allowed } }
+    - { input: { role: card holder, action: read the private menu outside the group order }, result: { access: denied } }
+003-009:
+  columns:
+    - { label: State, path: input.state }
+    - { label: Role on the menu, path: input.role }
+    - { label: Action, path: input.action }
+    - { label: Access, path: result.access }
+  examples:
+    - { input: { state: issued, role: owner, action: see the consolidated order }, result: { access: allowed } }
+    - { input: { state: received, role: editor, action: see the consolidated order }, result: { access: allowed } }
+    - { input: { state: open, role: owner, action: see the consolidated order }, result: { access: denied } }
+    - { input: { state: issued, role: viewer, action: see the consolidated order }, result: { access: denied } }
+    - { input: { state: issued, role: owner, action: see the people and their amounts }, result: { access: denied } }
+    - { input: { state: issued, role: owner, action: see the payment status }, result: { access: denied } }
