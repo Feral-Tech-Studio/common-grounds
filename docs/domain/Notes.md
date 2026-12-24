@@ -4,7 +4,7 @@ Notes for each domain rule (DR) in [Planned.md](Planned.md), in the same
 order: the starting point for the domain documents in this folder. These are
 working notes, not a domain document.
 
-### DR-01 — Bag and per-kg prices, delivery fee
+### Bag and per-kg prices, delivery fee
 - Written as [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md); it wins
   if the two differ.
 - Pricing rules are a resource in the application, owned by a roaster (like an
@@ -27,7 +27,7 @@ working notes, not a domain document.
 - Delivery is optional; per city, the roaster sets a fee or in-store pickup.
   Any other city: delivery unavailable. Belo Horizonte: R$ 8.00.
 
-### DR-02 — Cost-split modes
+### Cost-split modes
 - Two modes, chosen per order:
   - **Proportional (default):** one price per kg applies to everyone, so each person
     pays in proportion to the weight they ordered:
@@ -45,7 +45,7 @@ working notes, not a domain document.
   - proportional: R$ 61.99 and R$ 32.99;
   - separate: R$ 54.99 and R$ 39.99.
 
-### DR-03 — Rounding and leftover cents
+### Rounding and leftover cents
 - The sum of the shares always equals the total.
 - For each person, add their share of the items and their share of the delivery
   fee, then round the sum down to the cent. Rounding happens only once.
@@ -70,29 +70,29 @@ working notes, not a domain document.
 - Settle when writing the domain document: ties among only some people (e.g.
   500 g, 500 g and 250 g).
 
-### DR-07 — What each role can do
+### What each role can do
 - **Owner:** everything, including managing grants.
 - **Editor:** edits the resource and all cards.
 - **Participant:** orders only; edits only their own card and subgroup.
 - **Viewer:** read only.
 
-### DR-04 — Subgroups and who pays
+### Subgroups and who pays
 - A card has a responsible person and optional members.
 - Each member either pays for themselves (own bill and paid flag) or is charged
   to the responsible person.
 
-### DR-05 — Order lifecycle
+### Order lifecycle
 - Grind per line: whole bean or ground; the same coffee can appear on two lines.
 - Orders are open or closed; closed orders are locked except for paid flags and
-  keep the prices they were closed with (ADR-018).
+  keep the prices they were closed with (order snapshot ADR).
 - Orders can be duplicated; a new order keeps the people and their codes.
 
-### DR-06 — Card codes kept across orders
-- A person keeps their card code across orders. The code format is in ADR-019.
+### Card codes kept across orders
+- A person keeps their card code across orders. The code format is in the public codes ADR.
 
-### DR-08 — What roasters can see
+### What roasters can see
 - Roasters see the consolidated order (coffees, quantities, grind, delivery)
   but not each participant's amounts or payment status.
 
-### DR-09 — Amount charged in each person's Pix code
+### Amount charged in each person's Pix code
 - Each person's Pix code carries the amount they owe.

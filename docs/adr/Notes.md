@@ -16,7 +16,7 @@ Accepted on 2026-12-21.
 Accepted on 2026-12-21.
 - `pnpm adr:check` checks file names, front matter, field types and
   supersedes links; changes nothing.
-- Built on 2026-12-22; runs locally until CI exists (ADR-017).
+- Built on 2026-12-22; runs locally until CI exists (CI/CD ADR).
 - No generated index.
 
 ### [ADR-003 — Domain rules as living docs with shared, tested examples](2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md) ✅
@@ -28,34 +28,37 @@ Accepted on 2026-12-21.
 - Example coverage only for documents with examples.
 - `pnpm domain:check` and `pnpm domain:render` built on 2026-12-23 with the
   first domain document, [001 pricing](../domain/2026-12-23-001-pricing.md);
-  run locally until CI exists (ADR-017).
+  run locally until CI exists (CI/CD ADR).
 
 ### [ADR-004 — TypeScript monorepo with pnpm workspaces](2026-12-22-004-typescript-monorepo-with-pnpm-workspaces.md) ✅
 Accepted on 2026-12-22.
-- Web client + HTTP API; the API is the only way to the data.
-- Single-page PWA first; per-route server rendering possible later (ADR-014).
 - Strict TypeScript, ES modules, Node.js 26 installed with mise.
 - pnpm workspaces; pnpm version only in `packageManager`.
 
-### ADR-005 — Money in integer cents
+### [ADR-005 — Web client and HTTP API](2026-12-23-005-web-client-and-http-api.md) ✅
+Accepted on 2026-12-23; split from ADR-004.
+- Web client + HTTP API; the API is the only way to the data.
+- Single-page PWA first; per-route server rendering possible later.
+
+### Money in integer cents
 - Store every amount as an integer number of cents; never floating point.
 - Per-kg order totals are rounded up to the cent (domain rule `001-002`).
 - Settle: rounding of per-bag shares that produce fractions of a cent
   (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
-- The rounding of the split is a domain rule: see [DR-03](../domain/Notes.md#dr-03--rounding-and-leftover-cents).
+- The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
-### ADR-006 — Permission model based on resource grants
+### Permission model based on resource grants
 - Generic `grants` table: resource type (order, menu, pricing rules) ×
   resource ID × principal (user or invite link) × role.
 - Roles: **owner**, **editor**, **participant**, **viewer**. What each one may do
-  is a domain rule: see [DR-07](../domain/Notes.md#dr-07--what-each-role-can-do).
+  is a domain rule: see [What each role can do](../domain/Notes.md#what-each-role-can-do).
 - Each card has an owner; the API checks ownership on every change.
 - Authorization is always enforced in the API; the front end only hides controls.
 - Alternatives: Supabase-style row-level security only; hard-coded roles per
   resource type; external authorization service (overkill here).
 - See open question 1 in [Planned.md](Planned.md#open-questions).
 
-### ADR-007 — Identity of guests who join by link
+### Identity of guests who join by link
 - A guest opens an invite link, enters a name and gets a lightweight guest
   account. It can later be upgraded to a full account (email or Google) without
   losing its history.
@@ -64,7 +67,7 @@ Accepted on 2026-12-22.
 - Settle: whether some links require email; how a guest session is kept
   (cookie lifetime, recovery). See open question 1 in [Planned.md](Planned.md#open-questions).
 
-### ADR-008 — Host on Railway with Postgres
+### Host on Railway with Postgres
 - Railway Hobby (~US$ 5/month, fee counts toward usage): API, front end and
   Postgres together, Cloudflare in front (free CDN, TLS, domain).
 - Rejected: Supabase Free + Vercel (US$ 0, but free projects pause after a week
@@ -73,36 +76,36 @@ Accepted on 2026-12-22.
 - Consequences: auth, permissions and live updates are built in the backend;
   standard Postgres and Docker reduce lock-in.
 
-### ADR-009 — Invite links with role, expiry and revocation
+### Invite links with role, expiry and revocation
 - Invite links are grants tied to a token, with a role and an optional expiry.
 - The owner can revoke them at any time.
 - See open question 1 in [Planned.md](Planned.md#open-questions).
 
-### ADR-010 — Pricing engine as an isolated package
+### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
 - Runs in the front end (instant preview) and in the backend (authoritative
   total).
 - Unit and property-based tests (fast-check).
 
-### ADR-011 — Authentication library: Better Auth
+### Authentication library: Better Auth
 - Runs inside the backend: email magic link plus Google sign-in; no per-user
   cost or external auth service.
 - Alternatives: Supabase Auth (ties hosting to Supabase), Auth.js, Clerk or
   Auth0 (hosted, cost grows with users).
 
-### ADR-012 — API style
+### API style
 - REST with an OpenAPI spec generated from Zod schemas, or tRPC for end-to-end
   types. Record which one and why.
 - Backend framework: Hono (or Fastify) on Node.
 
-### ADR-013 — ORM and migrations: Drizzle
+### ORM and migrations: Drizzle
 - Typed queries, migrations versioned in the repository and run on deploy.
 - Alternatives: Prisma, Kysely, raw SQL.
 
-### ADR-014 — Front end as a PWA
+### Front end framework
 - Single-page PWA at first; installable on phones, read-only offline.
 - Must allow server or build-time rendering per route later, such as a public
-  menu (ADR-004). Candidates: React Router in framework mode (mature),
+  menu (ADR-005). Candidates: React Router in framework mode (mature),
   TanStack Start (typed routes, fits TanStack Query, younger), SvelteKit.
   React keeps the path to React Native for a mobile app. Plain React + Vite is
   out: no per-route server rendering without another tool.
@@ -110,7 +113,7 @@ Accepted on 2026-12-22.
   amount and Pix QR code), organizer (dashboard), roaster (menu, pricing
   rules, received orders).
 
-### ADR-015 — Code style and tooling
+### Code style and tooling
 - ESLint + Prettier (or Biome), EditorConfig, format on save; the same checks
   run in CI.
 - `.vscode/extensions.json` and `.vscode/settings.json` committed as
@@ -120,7 +123,7 @@ Accepted on 2026-12-22.
   `domain:check`. Decided here at the latest; built when there is a use for it,
   if the effort is low (see Backlog.md).
 
-### ADR-016 — Testing strategy
+### Testing strategy
 - Unit and property-based tests on the pricing engine (Vitest, fast-check).
 - Integration tests against a real Postgres (Testcontainers), including a
   permission matrix: every role × every action → allowed or denied.
@@ -129,7 +132,7 @@ Accepted on 2026-12-22.
 - Repo scripts' tests (`scripts/*.test.ts`) use `node:test` for now and most
   likely move to Vitest here.
 
-### ADR-017 — CI/CD and preview environments
+### CI/CD and preview environments
 - GitHub Actions: lint, type check, tests and build on every PR.
 - Run `adr:check` (ADR-002), plus `domain:check` and the example tests
   (ADR-003), built earlier: `adr:check` after ADR-004, the domain scripts with
@@ -137,19 +140,19 @@ Accepted on 2026-12-22.
 - Railway preview environment per PR; automatic deploy on `main`; migrations run
   on deploy.
 
-### ADR-018 — Snapshot pricing rules and menu when an order is closed
+### Snapshot pricing rules and menu when an order is closed
 - When an order is closed, it keeps a snapshot of the pricing rules and the menu
   entries it used. Later changes by the roaster do not affect closed orders.
 - Settle: snapshot on close only, or also when an order is created; how to show
   "prices changed since you joined" for open orders.
 
-### ADR-019 — Short public codes, separate from internal IDs
+### Short public codes, separate from internal IDs
 - 5-character codes from an alphabet without ambiguous characters
   (no O/0, I/1/L), separate from internal database IDs.
 - Used in links, share messages and imports.
-- See open question 2 in [Planned.md](Planned.md#open-questions) and [DR-06](../domain/Notes.md#dr-06--card-codes-kept-across-orders).
+- See open question 2 in [Planned.md](Planned.md#open-questions) and [Card codes kept across orders](../domain/Notes.md#card-codes-kept-across-orders).
 
-### ADR-020 — Observability
+### Observability
 - OpenTelemetry in the backend (vendor-neutral).
 - Grafana Cloud Free: metrics, logs (Loki) and traces (Tempo); 14-day retention.
 - Sentry Developer (free: 5k errors/month, 1 user) for front and back end errors,
@@ -159,36 +162,36 @@ Accepted on 2026-12-22.
 - Rejected: self-hosted ELK/Kibana (Elasticsearch needs several GB of RAM, more
   than the whole app costs); New Relic (good free tier, but pick one path).
 
-### ADR-021 — AI-assisted development (optional)
+### AI-assisted development (optional)
 - Only if AI becomes part of the process: Claude Code in VS Code, a `CLAUDE.md`
   kept up to date with the stack, conventions and ADR rules, and mandatory human
   review of generated changes.
 
-### ADR-022 — Compatibility with v1 `CAFE:` codes
+### Compatibility with v1 `CAFE:` codes
 - Import v1 share codes (person, order, catalog, prices, all orders) as a
   migration path.
 
-### ADR-023 — Keeping participants' data from roasters
+### Keeping participants' data from roasters
 - How the API keeps participants' personal data out of what roasters receive,
-  and what LGPD requires. What roasters can see is a domain rule: see [DR-08](../domain/Notes.md#dr-08--what-roasters-can-see).
+  and what LGPD requires. What roasters can see is a domain rule: see [What roasters can see](../domain/Notes.md#what-roasters-can-see).
 
-### ADR-024 — Postgres instead of Redis
+### Postgres instead of Redis
 - `LISTEN/NOTIFY` for notifications, pg-boss for background jobs, a table for
   rate limiting (login and invite links).
 - Add Redis only when there is a concrete need, recorded in a new ADR.
 - See open question 3 in [Planned.md](Planned.md#open-questions).
 
-### ADR-025 — Pix with key and QR code
+### Pix with key and QR code
 - Generate the Pix "copia e cola" payload and QR code in the front end; no bank
-  integration. The amount is a domain rule: see [DR-09](../domain/Notes.md#dr-09--amount-charged-in-each-persons-pix-code).
+  integration. The amount is a domain rule: see [Amount charged in each person's Pix code](../domain/Notes.md#amount-charged-in-each-persons-pix-code).
 - Settle: where the Pix key is stored and who can see it (security).
 
-### ADR-026 — Backups and restore testing
+### Backups and restore testing
 - Automatic Postgres backups and a documented restore test, repeated
   periodically.
 - See open question 3 in [Planned.md](Planned.md#open-questions).
 
-### ADR-027 — Live updates
+### Live updates
 - Start with polling (every 10–20 s). Later, Server-Sent Events: writes stay on
   the normal API and SSE only notifies "order X changed".
 - Postgres `LISTEN/NOTIFY` fans out events across replicas.
