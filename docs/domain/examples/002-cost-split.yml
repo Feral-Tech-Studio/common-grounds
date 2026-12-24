@@ -1,0 +1,122 @@
+002-001:
+  columns:
+    - { label: A, path: input.people.A, format: order }
+    - { label: B, path: input.people.B, format: order }
+    - { label: C, path: input.people.C, format: order }
+    - { label: Subgroup members, path: input.members }
+    - { label: Delivery fee, path: input.delivery, format: cents }
+    - { label: Total, path: result.total, format: cents }
+    - { label: A rounded down, path: result.rounded.A, format: cents }
+    - { label: B rounded down, path: result.rounded.B, format: cents }
+    - { label: C rounded down, path: result.rounded.C, format: cents }
+    - { label: Leftover cents, path: result.leftover }
+    - { label: A pays, path: result.shares.A, format: cents }
+    - { label: B pays, path: result.shares.B, format: cents }
+    - { label: C pays, path: result.shares.C, format: cents }
+  examples:
+    - description: the largest share takes the leftover cent
+      input:
+        pricing: &sample
+          roaster: Torra Exemplo
+          bags: { 250: [3599, 5989, 8599, 9999], 500: [5099] }
+          per_kg: { 1000: 9599, 2000: 9450, 5000: 9250 }
+        people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }
+      result: { total: 8599, shares: { A: 5733, B: 2866 }, rounded: { A: 5732, B: 2866 }, leftover: 1 }
+    - description: two leftover cents, one per person down the list
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }] }
+        delivery: 800
+      result: { total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, rounded: { A: 14441, B: 9716, C: 4991 }, leftover: 2 }
+    - description: equal shares, people outside subgroups first
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 250, bags: 1 }], B: [{ grams: 250, bags: 1 }], C: [{ grams: 250, bags: 1 }] }
+        members: [B, C]
+      result: { total: 8599, shares: { A: 2867, B: 2866, C: 2866 }, rounded: { A: 2866, B: 2866, C: 2866 }, leftover: 1 }
+    - description: larger share first, then people outside subgroups
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }], C: [{ grams: 250, bags: 1 }] }
+        members: [C]
+      result: { total: 9999, shares: { A: 5000, B: 2500, C: 2499 }, rounded: { A: 4999, B: 2499, C: 2499 }, leftover: 2 }
+    - description: equal shares with delivery, subgroup member last
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 1 }], C: [{ grams: 500, bags: 1 }] }
+        members: [C]
+        delivery: 800
+      result: { total: 24425, shares: { A: 14442, B: 4992, C: 4991 }, rounded: { A: 14441, B: 4991, C: 4991 }, leftover: 2 }
+002-002:
+  columns:
+    - { label: A, path: input.people.A, format: order }
+    - { label: B, path: input.people.B, format: order }
+    - { label: Total, path: result.total, format: cents }
+    - { label: Leftover cents, path: result.leftover }
+    - { label: A pays, path: result.shares.A, format: cents }
+    - { label: B pays, path: result.shares.B, format: cents }
+  examples:
+    - description: 250 g bags share the 3-bag price; the largest share takes the leftover cent
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }
+      result: { total: 8599, shares: { A: 5733, B: 2866 }, leftover: 1 }
+    - description: each pays their own bag price
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] } }
+      result: { total: 8698, shares: { A: 5099, B: 3599 }, leftover: 0 }
+    - description: the 500 g bag keeps its price; the 250 g bags pay the 2-bag price
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 2 }] } }
+      result: { total: 11088, shares: { A: 5099, B: 5989 }, leftover: 0 }
+    - description: exactly 1 kg in 250 g bags
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 3 }], B: [{ grams: 250, bags: 1 }] } }
+      result: { total: 9999, shares: { A: 7500, B: 2499 }, leftover: 1 }
+002-003:
+  columns:
+    - { label: A, path: input.people.A, format: order }
+    - { label: B, path: input.people.B, format: order }
+    - { label: C, path: input.people.C, format: order }
+    - { label: Total, path: result.total, format: cents }
+    - { label: Leftover cents, path: result.leftover }
+    - { label: A pays, path: result.shares.A, format: cents }
+    - { label: B pays, path: result.shares.B, format: cents }
+    - { label: C pays, path: result.shares.C, format: cents }
+  examples:
+    - description: 1.5 kg; the largest share takes the leftover cent
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 2 }], B: [{ grams: 500, bags: 1 }] } }
+      result: { total: 14399, shares: { A: 9600, B: 4799 }, leftover: 1 }
+    - description: 2 kg tier, no rounding
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 1 }] } }
+      result: { total: 18900, shares: { A: 14175, B: 4725 }, leftover: 0 }
+    - description: 250 g bags priced by weight
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 2 }, { grams: 250, bags: 1 }], B: [{ grams: 250, bags: 1 }] } }
+      result: { total: 14399, shares: { A: 12000, B: 2399 }, leftover: 1 }
+    - description: three people, 5 kg tier
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 500, bags: 6 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }, { grams: 250, bags: 2 }] }
+      result: { total: 46250, shares: { A: 27750, B: 9250, C: 9250 }, leftover: 0 }
+002-004:
+  columns:
+    - { label: A, path: input.people.A, format: order }
+    - { label: B, path: input.people.B, format: order }
+    - { label: C, path: input.people.C, format: order }
+    - { label: Delivery fee, path: input.delivery, format: cents }
+    - { label: Total, path: result.total, format: cents }
+    - { label: Leftover cents, path: result.leftover }
+    - { label: A pays, path: result.shares.A, format: cents }
+    - { label: B pays, path: result.shares.B, format: cents }
+    - { label: C pays, path: result.shares.C, format: cents }
+  examples:
+    - description: priced by bag, rounded once after adding the fee
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, delivery: 800 }
+      result: { total: 9399, shares: { A: 6133, B: 3266 }, leftover: 1 }
+    - description: priced by bag, no rounding
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, delivery: 800 }
+      result: { total: 9498, shares: { A: 5499, B: 3999 }, leftover: 0 }
+    - description: priced by weight, three people, two leftover cents
+      input:
+        pricing: *sample
+        people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }] }
+        delivery: 800
+      result: { total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, leftover: 2 }
+    - description: no delivery
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }
+      result: { total: 8599, shares: { A: 5733, B: 2866 }, leftover: 1 }

@@ -5,7 +5,7 @@ in
 [ADR-003](../adr/2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md).
 Milestones, open questions and the ADRs are in
 [docs/adr/Planned.md](../adr/Planned.md); notes for each rule in
-[Notes.md](Notes.md), in the same order. Last updated: 2026-12-23.
+[Notes.md](Notes.md), in the same order. Last updated: 2026-12-24.
 
 - Planned rules have no ID; in the domain documents, rules get their own IDs
   (`NNN-RRR`, such as `001-001`).
@@ -23,10 +23,10 @@ Sorted by milestone, then in the order to write them.
 | Nº | Title | Document | Phase | Milestone | State |
 |---|---|---|---|---|---|
 | 001 | Bag and per-kg prices, delivery fee | [2026-12-23-001-pricing.md](2026-12-23-001-pricing.md) | MVP | M2 | ✅ Written |
-| | Cost-split modes | `cost-split.md` | MVP | M2 | |
-| | Rounding and leftover cents | `cost-split.md` | MVP | M2 | |
+| 002 | Cost-split modes | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
+| 002 | Rounding and leftover cents | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
 | | What each role can do; participants edit only their own card and subgroup | `permissions.md` | MVP | M2 | |
-| | Subgroups and who pays | `cost-split.md` | MVP | M4 | |
+| | Subgroups and who pays | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M4 | |
 | | Order lifecycle: open, closed, duplicated; grind per line | `orders.md` | MVP | M4 | |
 | | Card codes kept across orders | `orders.md` | MVP | M4 | |
 | | What roasters can see | `permissions.md` | v2 | M5 | |

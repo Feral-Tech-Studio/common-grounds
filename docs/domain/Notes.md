@@ -28,47 +28,19 @@ working notes, not a domain document.
   Any other city: delivery unavailable. Belo Horizonte: R$ 8.00.
 
 ### Cost-split modes
-- Two modes, chosen per order:
-  - **Proportional (default):** one price per kg applies to everyone, so each person
-    pays in proportion to the weight they ordered:
-    - 1 to 4 bags of 250 g: the listed price for that number of bags, divided by
-      the total weight;
-    - 500 g + 250 g: the total price divided by the total weight
-      (R$ 86.98 ÷ 0.75 kg, so R$ 57.99 for the 500 g and R$ 28.99 for the 250 g);
-    - any other order of 1 kg or more: always the per-kg price of the order.
-  - **Separate:** each person pays the per-bag price of their own bags. Only
-    available when the order is 1 × 500 g + 1 × 250 g with two payers
-    (R$ 50.99 and R$ 35.99).
-- Delivery: one fee, divided equally among the people who ordered, in both modes.
-- Example, 500 g + 250 g with two payers and delivery (R$ 86.98 + R$ 8.00 =
-  R$ 94.98):
-  - proportional: R$ 61.99 and R$ 32.99;
-  - separate: R$ 54.99 and R$ 39.99.
+- Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md); it
+  wins if the two differ.
+- No mode to choose: the split follows how the order is priced.
+  - Priced by bag: each person pays for their own bags; the 250 g bags share
+    the price for their number of bags.
+  - Priced by weight: each person pays in proportion to the weight they ordered.
+- Delivery: one fee, divided equally among the people in the order.
 
 ### Rounding and leftover cents
-- The sum of the shares always equals the total.
-- For each person, add their share of the items and their share of the delivery
-  fee, then round the sum down to the cent. Rounding happens only once.
-- The leftover cents are then added back:
-  - if one share is the largest, it takes them;
-  - if shares are equal, some people pay one cent less than the others. These
-    cheaper shares are given out in this order:
-    1. subgroup members: the last member of each subgroup, then the second to
-       last of each, and so on, starting from the last subgroup listed;
-    2. people responsible for a subgroup and people on their own, from the last
-       listed to the first.
-- Examples:
-  - 500 g + 250 g with delivery, R$ 94.98: R$ 61.99 and R$ 32.99;
-  - three people, R$ 85.99 + R$ 8.00 = R$ 93.99: R$ 31.33 each, nothing left over;
-  - three people, R$ 85.99 without delivery, B responsible for C:
-    - A, then subgroup B + C: A R$ 28.67, B R$ 28.66, C R$ 28.66;
-    - subgroup B + C, then A: B R$ 28.67, C R$ 28.66, A R$ 28.66;
-  - four people, R$ 99.99 + R$ 8.00 = R$ 107.99, listed as subgroup B + C, then A,
-    then D: C R$ 26.99, the others R$ 27.00.
-  - two subgroups, B + C + D and then E + F + G (B and E responsible): cheaper
-    shares go to G, D, F, C, E and B, in that order.
-- Settle when writing the domain document: ties among only some people (e.g.
-  500 g, 500 g and 250 g).
+- Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md)
+  (002-001).
+- Each share is rounded down once; the leftover cents go one at a time down a
+  list: larger share first, then people outside subgroups, then random.
 
 ### What each role can do
 - **Owner:** everything, including managing grants.
