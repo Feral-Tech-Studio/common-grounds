@@ -9,6 +9,34 @@ which to pick them up; renumber when an item is added or removed. When an item
 is picked up, move it to [Planned.md](adr/Planned.md) or to the work that
 implements it, and remove it from here.
 
+## Current sprint
+
+First thing to pick up when working on the project, in order. Decide what is
+hard to reverse before code; decide what is easy to reverse while building.
+
+1. Write the remaining M2 ADRs: money in integer cents, identity of guests
+   who join by link, invite links, hosting on Railway with Postgres.
+2. Build `packages/pricing` (ADR-004): the pricing engine over the generic
+   rule types (price per bag, price per kg by tiers) and the cost split,
+   tested against the examples of domain documents 001 and 002 (ADR-003).
+3. Start the M3 thin slice. Write the tooling ADRs (API style, ORM, frontend
+   framework, code style, testing, CI/CD) as each choice comes up while
+   building.
+
+## Roadmap
+
+A guideline, not a commitment; milestones are defined in
+[Planned.md](adr/Planned.md#milestones).
+
+1. M2: core decisions above, plus the pricing package.
+2. M3: thin slice: a guest joins by link, orders and sees their amount;
+   deployed, with CI.
+3. M4: rest of the MVP: lifecycle, snapshot, roaster view, privacy.
+4. M5: Pix and operations.
+5. M6: live updates.
+
+## Ideas
+
 | # | Item | Priority | Milestone | Required ADRs | Origin | Added |
 |---|---|---|---|---|---|---|
 | 1 | Run gitleaks in CI on every pull request and push to `main`, with the gitleaks CLI installed by mise (the GitHub Action needs a licence key for organization accounts; unverified) | High | M3 | CI/CD | Repo going public | 2026-12-22 |
