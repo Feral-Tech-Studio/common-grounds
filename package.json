@@ -5,6 +5,8 @@
   "packageManager": "pnpm@12.30.1",
   "scripts": {
     "adr:check": "node scripts/adr-check.ts",
+    "domain:check": "node scripts/domain-check.ts",
+    "domain:render": "node scripts/domain-render.ts",
     "test:scripts": "node --test \"scripts/**/*.test.ts\"",
     "typecheck": "tsc"
   },
