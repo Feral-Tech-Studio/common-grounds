@@ -150,6 +150,7 @@
     - { label: A pays, path: result.shares.A, format: cents }
     - { label: B pays, path: result.shares.B, format: cents }
     - { label: C pays, path: result.shares.C, format: cents }
+    - { label: Rejected because, path: result.rejected }
   examples:
     - description: priced by bag, rounded once after adding the fee
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Equally } }
@@ -176,6 +177,9 @@
     - description: two people pay different amounts
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500, B: 300 } } }
       result: { delivery: 800, total: 9399, shares: { A: 6233, B: 3166 }, leftover: 1 }
+    - description: listed amounts below the fee; the total still stands
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500 } } }
+      result: { delivery: 800, total: 9399, rejected: Amounts do not add up to the delivery fee }
     - description: no delivery
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }
       result: { total: 8599, shares: { A: 5733, B: 2866 }, leftover: 1 }
