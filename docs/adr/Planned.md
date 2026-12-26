@@ -20,6 +20,7 @@ ADR in [Notes.md](Notes.md). Domain rules are planned in
 | ADR-005 — Web client and HTTP API | ✅ Written (`accepted`) |
 | ADR-006 — Permission model based on resource grants | ✅ Written (`accepted`) |
 | ADR-007 — Pricing rules as graphs, applied in two passes | ✅ Written (`accepted`) |
+| ADR-008 — Money in integer minor units | ✅ Written (`accepted`) |
 | Other ADRs | ⏳ Planned, listed below |
 | Domain document 001 — Pricing | ✅ Written, [001 pricing](../domain/2026-12-23-001-pricing.md) |
 | Other domain rules | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
@@ -42,7 +43,7 @@ rules) are defined in
 |---|---|
 | M0 — Process | How decisions and domain rules are recorded |
 | M1 — Foundation | Monorepo and package manager, needed by all tooling; application shape |
-| M2 — Core decisions | Money, permissions, guest identity, invite links, hosting and the snapshot, plus the pricing and split rules |
+| M2 — Core decisions | Money, i18n and l10n, permissions, guest identity, invite links, hosting and the snapshot, plus the pricing and split rules |
 | M3 — Thin slice | One flow working end to end: a guest joins by link, orders and sees their amount |
 | M4 — Rest of the MVP | Everything else in the MVP, each ADR written when its decision comes up |
 | M5 — v2 | Pix |
@@ -60,27 +61,28 @@ the same order.
 | ADR-003 | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
 | ADR-004 | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
 | ADR-005 | Web client and HTTP API | platform | MVP | M1 | ✅ Accepted |
-| PADR-008 | Money in integer cents | platform, domain | MVP | M2 | |
+| ADR-008 | Money in integer minor units | platform, domain | MVP | M2 | ✅ Accepted |
+| PADR-009 | Internationalization and localization (i18n and l10n) | platform, ux | MVP | M2 | |
 | ADR-006 | Permission model based on resource grants | access, platform | MVP | M2 | ✅ Accepted |
-| PADR-009 | Identity of guests who join by link | access, domain | MVP | M2 | |
-| PADR-010 | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
-| PADR-011 | Invite links with role, expiry and revocation | access | MVP | M2 | |
-| PADR-012 | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
+| PADR-010 | Identity of guests who join by link | access, domain | MVP | M2 | |
+| PADR-011 | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
+| PADR-012 | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| PADR-013 | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
 | ADR-007 | Pricing rules as graphs, applied in two passes | domain, platform | MVP | M2 | ✅ Accepted |
-| PADR-013 | Authentication library: Better Auth | access, platform | MVP | M3 | |
-| PADR-014 | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
-| PADR-015 | ORM and migrations: Drizzle | platform | MVP | M3 | |
-| PADR-016 | Frontend framework | platform, ux | MVP | M3 | |
-| PADR-017 | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
-| PADR-018 | Testing strategy | quality, access | MVP | M3 | |
-| PADR-019 | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| PADR-020 | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
-| PADR-021 | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | MVP | M4 | |
-| PADR-022 | Backups and restore testing | quality | MVP | M4 | |
-| PADR-023 | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
-| PADR-024 | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
-| PADR-025 | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
-| PADR-026 | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
+| PADR-014 | Authentication library: Better Auth | access, platform | MVP | M3 | |
+| PADR-015 | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
+| PADR-016 | ORM and migrations: Drizzle | platform | MVP | M3 | |
+| PADR-017 | Frontend framework | platform, ux | MVP | M3 | |
+| PADR-018 | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
+| PADR-019 | Testing strategy | quality, access | MVP | M3 | |
+| PADR-020 | CI/CD and preview environments | quality, platform | MVP | M3 | |
+| PADR-021 | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
+| PADR-022 | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | MVP | M4 | |
+| PADR-023 | Backups and restore testing | quality | MVP | M4 | |
+| PADR-024 | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
+| PADR-025 | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
+| PADR-026 | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
+| PADR-027 | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
 
 ## Open questions
 

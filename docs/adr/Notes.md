@@ -44,12 +44,26 @@ Accepted on 2026-12-23; split from ADR-004.
 - Web client + HTTP API; the API is the only way to the data.
 - Single-page PWA first; per-route server rendering possible later.
 
-### Money in integer cents
-- Store every amount as an integer number of cents; never floating point.
-- Per-kg group order totals are rounded up to the cent (domain rule `001-002`).
-- Settle: rounding of per-bag shares that produce fractions of a cent
-  (e.g. 250 g at R$ 94.50/kg = R$ 23.625 per bag).
+### [ADR-008 — Money in integer minor units](2026-12-26-008-money-in-integer-minor-units.md) ✅
+Accepted on 2026-12-26.
+- Every amount is an integer number of its currency's minor units (cents for
+  BRL), in every layer; never floating point. Formatted only in the user
+  interface.
+- One currency per pricing rules and per group order; no conversion.
+- Fractions of a minor unit (such as per-bag shares) stay exact inside the pricing
+  engine and are rounded only where a domain rule says so.
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
+
+### Internationalization and localization (i18n and l10n)
+- Languages at launch: Brazilian Portuguese (`pt-BR`) and English (`en`).
+- Several currencies: decided in ADR-008. This ADR covers how amounts, dates
+  and numbers are shown in each locale.
+- Settle: i18n library and message format; how the locale is chosen and kept;
+  time zones; who translates and how missing messages are caught; whether text
+  written by users, such as menus, is translated.
+- Texts from the API and the pricing engine, such as rejection reasons, must be
+  translatable too.
+- Comes before the frontend framework, since it affects that choice.
 
 ### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) ✅
 Accepted on 2026-12-24.
