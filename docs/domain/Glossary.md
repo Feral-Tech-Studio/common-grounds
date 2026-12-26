@@ -18,7 +18,8 @@ Terms used in the docs and the code. Three kinds of terms are kept apart:
   it by link, read only, without a grant. Public resources are also listed
   and searchable. Group orders are never public.
 - **Menu:** the coffees a roaster sells.
-- **Pricing rules:** bag prices, per-kg tiers and the delivery fee
+- **Pricing rules:** bag prices, per-kg tiers, the conditions that decide
+  which of the two applies, and the delivery fee
   ([001 — Pricing](2026-12-23-001-pricing.md)).
 
 ## Group order

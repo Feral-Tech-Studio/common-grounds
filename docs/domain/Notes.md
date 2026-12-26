@@ -14,7 +14,7 @@ working notes, not a domain document.
 - Pricing rules are a resource in the application, owned by a roaster (like a
   group order). The rule is their structure: bag prices, per-kg tiers, a delivery
   fee. The values below are one roaster's prices, used as samples.
-- Under 1 kg, or exactly 1 kg with 250 g bags, priced by bag:
+- Under 1 kg, or exactly 1 kg with at least one 250 g bag, priced by bag:
   - 250 g bags:
     - 1 bag: R$ 35.99;
     - 2 bags: R$ 59.89;
@@ -28,6 +28,9 @@ working notes, not a domain document.
   - 1 kg: R$ 95.99/kg;
   - 2 kg: R$ 94.50/kg;
   - 5 kg: R$ 92.50/kg.
+- Each roaster sets their own conditions. Another roaster may price by bag up to
+  2 kg: past the end of the bag price list, the list repeats (6 × 250 g = the
+  4-bag price + the 2-bag price; 2 × 500 g = twice the 1-bag price).
 - Delivery is optional; per city, the roaster sets a fee or in-store pickup.
   Any other city: delivery unavailable. Belo Horizonte: R$ 8.00.
 
