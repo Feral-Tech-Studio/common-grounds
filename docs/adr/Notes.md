@@ -54,16 +54,15 @@ Accepted on 2026-12-26.
   engine and are rounded only where a domain rule says so.
 - The rounding of the split is a domain rule: see [Rounding and leftover cents](../domain/Notes.md#rounding-and-leftover-cents).
 
-### Internationalization and localization (i18n and l10n)
-- Languages at launch: Brazilian Portuguese (`pt-BR`) and English (`en`).
-- Several currencies: decided in ADR-008. This ADR covers how amounts, dates
-  and numbers are shown in each locale.
-- Settle: i18n library and message format; how the locale is chosen and kept;
-  time zones; who translates and how missing messages are caught; whether text
-  written by users, such as menus, is translated.
-- Texts from the API and the pricing engine, such as rejection reasons, must be
-  translatable too.
-- Comes before the frontend framework, since it affects that choice.
+### [ADR-009 — Internationalization and localization](2026-12-26-009-internationalization-and-localization.md) ✅
+Accepted on 2026-12-26.
+- `pt-BR` and `en`; the account's locale, then the browser's, then `en`.
+- The API and the pricing engine return codes and values; the web client writes
+  the text, with a generic message for unknown codes. Only emails are written
+  by the API.
+- ICU messages, one file per locale; formatting with `Intl`.
+- The i18n library is chosen with the frontend framework, which must support
+  this.
 
 ### [ADR-006 — Permission model based on resource grants](2026-12-24-006-permission-model-based-on-resource-grants.md) ✅
 Accepted on 2026-12-24.

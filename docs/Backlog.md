@@ -14,9 +14,9 @@ implements it, and remove it from here.
 First thing to pick up when working on the project, in order. Decide what is
 hard to reverse before code; decide what is easy to reverse while building.
 
-1. Write the remaining M2 ADRs: i18n and l10n, identity of guests who
-   join by link, hosting on Railway with Postgres, invite links, snapshot of
-   the menu and pricing rules.
+1. Write the remaining M2 ADRs: identity of guests who join by link,
+   hosting on Railway with Postgres, invite links, snapshot of the menu and
+   pricing rules.
 2. Build `packages/pricing` (ADR-004): the pricing engine over the generic
    rule types (price per bag, price per kg by tiers) and the cost split,
    tested against the examples of domain documents 001 and 002 (ADR-003).
