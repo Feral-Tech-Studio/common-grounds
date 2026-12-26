@@ -9,10 +9,12 @@ in
 [ADR-003](../adr/2026-12-21-003-domain-rules-as-living-docs-with-shared-tested-examples.md).
 Milestones, open questions and the ADRs are in
 [docs/adr/Planned.md](../adr/Planned.md); notes for each rule in
-[Notes.md](Notes.md), in the same order. Last updated: 2026-12-24.
+[Notes.md](Notes.md), in the same order. Last updated: 2026-12-26.
 
 - Planned rules have no ID; in the domain documents, rules get their own IDs
   (`NNN-RRR`, such as `001-001`).
+- **PDD:** a planned domain document, not written yet. `PDD-NNN` becomes
+  document `NNN` when written; its number may change until then.
 - Domain rules get no ADR (ADR-001).
 - Documents are named `YYYY-MM-DD-NNN-short-title.md` when written (ADR-003);
   the table below uses short names until then.
@@ -31,6 +33,6 @@ Sorted by milestone, then in the order to write them.
 | 002 | Rounding and leftover cents | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M2 | ✅ Written |
 | 003 | What each role can do; card holders edit only their own card, members only their own personal order | [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md) | MVP | M2 | ✅ Written |
 | 003 | What roasters can see | [2026-12-24-003-permissions.md](2026-12-24-003-permissions.md) | MVP | M2 | ✅ Written |
-| | Subgroups and who pays | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M4 | |
-| | Group order lifecycle: open, issued, received, closed, cancelled; duplicated; grind per line | `orders.md` | MVP | M4 | |
-| | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |
+| 002 | Subgroups and who pays | [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md) | MVP | M4 | |
+| PDD-004 | Group order lifecycle: open, issued, received, closed, cancelled; duplicated; grind per line | `orders.md` | MVP | M4 | |
+| PDD-005 | Amount charged in each person's Pix code | `payments.md` (new) | v2 | M5 | |

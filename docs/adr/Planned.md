@@ -33,7 +33,8 @@ rules) are defined in
 [ADR-001](2026-12-21-001-record-architecture-decisions.md) and not repeated here.
 
 - **ADR:** an architecture decision, recorded in `docs/adr/`.
-- Planned ADRs have no number; each gets the next free one when written.
+- **PADR:** a planned ADR, not written yet. `PADR-NNN` becomes `ADR-NNN` when
+  written; numbers follow the order to write them and may change until then.
 
 ## Milestones
 
@@ -59,27 +60,27 @@ the same order.
 | ADR-003 | Domain rules as living docs with shared, tested examples | process, quality, domain | MVP | M0 | ✅ Accepted |
 | ADR-004 | TypeScript monorepo with pnpm workspaces | platform | MVP | M1 | ✅ Accepted |
 | ADR-005 | Web client and HTTP API | platform | MVP | M1 | ✅ Accepted |
-| | Money in integer cents | platform, domain | MVP | M2 | |
+| PADR-008 | Money in integer cents | platform, domain | MVP | M2 | |
 | ADR-006 | Permission model based on resource grants | access, platform | MVP | M2 | ✅ Accepted |
-| | Identity of guests who join by link | access, domain | MVP | M2 | |
-| | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
-| | Invite links with role, expiry and revocation | access | MVP | M2 | |
-| | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
+| PADR-009 | Identity of guests who join by link | access, domain | MVP | M2 | |
+| PADR-010 | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
+| PADR-011 | Invite links with role, expiry and revocation | access | MVP | M2 | |
+| PADR-012 | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
 | ADR-007 | Pricing rules as graphs, applied in two passes | domain, platform | MVP | M2 | ✅ Accepted |
-| | Authentication library: Better Auth | access, platform | MVP | M3 | |
-| | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
-| | ORM and migrations: Drizzle | platform | MVP | M3 | |
-| | Frontend framework | platform, ux | MVP | M3 | |
-| | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
-| | Testing strategy | quality, access | MVP | M3 | |
-| | CI/CD and preview environments | quality, platform | MVP | M3 | |
-| | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
-| | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | MVP | M4 | |
-| | Backups and restore testing | quality | MVP | M4 | |
-| | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
-| | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
-| | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
-| | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
+| PADR-013 | Authentication library: Better Auth | access, platform | MVP | M3 | |
+| PADR-014 | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
+| PADR-015 | ORM and migrations: Drizzle | platform | MVP | M3 | |
+| PADR-016 | Frontend framework | platform, ux | MVP | M3 | |
+| PADR-017 | Code style and tooling (linter, formatter, EditorConfig) | quality, process | MVP | M3 | |
+| PADR-018 | Testing strategy | quality, access | MVP | M3 | |
+| PADR-019 | CI/CD and preview environments | quality, platform | MVP | M3 | |
+| PADR-020 | Keeping personal data from roasters (privacy and LGPD) | privacy, access | MVP | M4 | |
+| PADR-021 | Postgres instead of Redis (queue, notifications, rate limiting) | platform, cost | MVP | M4 | |
+| PADR-022 | Backups and restore testing | quality | MVP | M4 | |
+| PADR-023 | Observability: OpenTelemetry, Grafana Cloud and Sentry | quality, platform | MVP | M4 | |
+| PADR-024 | AI-assisted development (Claude Code, `CLAUDE.md`) | process | MVP, optional | M4 | |
+| PADR-025 | Pix with key and QR code, no bank integration | security, domain | v2 | M5 | |
+| PADR-026 | Live updates: polling, then SSE | platform, ux | v3 | M6 | |
 
 ## Open questions
 
