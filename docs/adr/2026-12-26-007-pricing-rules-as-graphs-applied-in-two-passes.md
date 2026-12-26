@@ -27,6 +27,49 @@ an amount, so not every condition can be checked before pricing.
 
 ## Decision
 
+```mermaid
+flowchart LR
+    subgraph inputs [Inputs]
+        before[/"Before-price rules"/]:::input
+        order[/"Group order:<br>weight, bags, city"/]:::input
+        after[/"After-price rules"/]:::input
+        people[/"People, their items,<br>delivery split"/]:::input
+    end
+
+    subgraph engine [Pricing engine]
+        pass1["<b>Price engine</b><br>pass 1: before price"]
+        pass2["<b>Price engine</b><br>pass 2: after price"]
+        split["<b>Cost split engine</b>"]
+        pass1 --> pass2
+        pass2 --> split
+    end
+
+    subgraph outputs [Outputs]
+        price(["Order price,<br>breakdown"]):::output
+        final(["Final price,<br>breakdown"]):::output
+        rejected(["Rejected: reason,<br>breakdown so far"]):::output
+        shares(["Share per person,<br>breakdown"]):::output
+    end
+
+    before --> pass1
+    order --> pass1
+    order --> pass2
+    after --> pass2
+    people --> split
+    pass1 --> price
+    pass2 --> final
+    split --> shares
+    engine -.->|any step| rejected
+
+    classDef input fill:#dbeafe,stroke:#1d4ed8,color:#111
+    classDef output fill:#dcfce7,stroke:#15803d,color:#111
+```
+
+The **pricing engine** is the whole of `packages/pricing`: the price engine and
+the cost split engine. Each step also hands its prices and breakdowns to the
+next. Any step may reject the group order: the engine stops there and returns
+what it has so far.
+
 ### Pricing rules
 
 A roaster's pricing rules are two **graphs**:
@@ -58,8 +101,10 @@ to get a path, then applies the path's rules in order. A breakdown is the path
 with what each rule added. Conditions in the second pass always read the order
 price from the first, not the adjustments made so far.
 
-A rule may **reject** the group order, such as when delivery is unavailable.
-Rejection is a normal result, not an error. The engine always returns:
+Any node, in either pass, may **reject** the group order, such as when it is
+below a roaster's minimum weight or delivery is unavailable. The engine stops at
+that node. Rejection is a normal result, not an error. The engine always
+returns:
 
 - a status, priced or rejected;
 - the breakdown up to that point, and the prices already set;
@@ -81,10 +126,15 @@ the group. There are three methods, which later after-price adjustments can use
 too: equally, proportionally, or by a list of people and amounts. Their meaning
 is in domain rule 002-004.
 
+It may also **reject** the group order, with a reason, when the split cannot be
+done, such as when the listed amounts do not add up to the delivery fee. The
+prices already set stay valid and are still returned.
+
 ### Checks on save
 
 Pricing rules are rejected when a graph has a cycle or a next node that does
-not exist, or when a before-price path does not set exactly one price.
+not exist, or when a before-price path neither sets exactly one price nor
+rejects the group order.
 
 ## Alternatives considered
 
