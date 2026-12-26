@@ -154,32 +154,32 @@
     - { label: Rejected because, path: result.rejected }
   examples:
     - description: priced by bag, rounded once after adding the fee
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Equally } }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: equally } }
       result: { delivery: 800, total: 9399, shares: { A: 6133, B: 3266 }, leftover: 1 }
     - description: priced by bag, no rounding
-      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Equally } }
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: equally } }
       result: { delivery: 800, total: 9498, shares: { A: 5499, B: 3999 }, leftover: 0 }
     - description: priced by weight, three people, two leftover cents
       input:
         pricing: *sample
         people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }] }
         city: Belo Horizonte
-        delivery_split: { method: Equally }
+        delivery_split: { method: equally }
       result: { delivery: 800, total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, leftover: 2 }
     - description: proportional, no rounding
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Proportionally } }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: proportionally } }
       result: { delivery: 800, total: 9399, shares: { A: 6266, B: 3133 }, leftover: 0 }
     - description: proportional to item prices, not to weight
-      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Proportionally } }
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: proportionally } }
       result: { delivery: 800, total: 9498, shares: { A: 5568, B: 3930 }, leftover: 1 }
     - description: only the person who receives the delivery pays the fee
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { B: 800 } } }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: by_amounts, amounts: { B: 800 } } }
       result: { delivery: 800, total: 9399, shares: { A: 5733, B: 3666 }, leftover: 1 }
     - description: two people pay different amounts
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500, B: 300 } } }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: by_amounts, amounts: { A: 500, B: 300 } } }
       result: { delivery: 800, total: 9399, shares: { A: 6233, B: 3166 }, leftover: 1 }
     - description: listed amounts below the fee; the total still stands
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500 } } }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: by_amounts, amounts: { A: 500 } } }
       result: { delivery: 800, total: 9399, rejected: { code: delivery_amounts_mismatch, listed: 500, fee: 800 } }
     - description: no delivery
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }

@@ -122,10 +122,10 @@
       result: { subtotal: 18900, delivery: 800, total: 19700 }
     - description: in-store pickup
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Contagem }
-      result: { subtotal: 9999, delivery: In-store pickup, total: 9999 }
+      result: { subtotal: 9999, delivery: in_store_pickup, total: 9999 }
     - description: delivery unavailable
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Betim }
-      result: { subtotal: 9999, delivery: Unavailable, rejected: { code: no_delivery, city: Betim } }
+      result: { subtotal: 9999, delivery: unavailable, rejected: { code: no_delivery, city: Betim } }
     - description: no delivery
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }] }
       result: { subtotal: 9999, total: 9999 }
@@ -139,22 +139,22 @@
   examples:
     - description: exactly 1 kg, all in 250 g bags
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }] }
-      result: { grams: 1000, priced: By bag, total: 9999 }
+      result: { grams: 1000, priced: by_bag, total: 9999 }
     - description: exactly 1 kg, some 250 g bags
       input: { pricing: *sample, group_order: [{ grams: 500, bags: 1 }, { grams: 250, bags: 2 }] }
-      result: { grams: 1000, priced: By bag, total: 11088 }
+      result: { grams: 1000, priced: by_bag, total: 11088 }
     - description: exactly 1 kg, no 250 g bags
       input: { pricing: *sample, group_order: [{ grams: 500, bags: 2 }] }
-      result: { grams: 1000, priced: Per kg, total: 9599 }
+      result: { grams: 1000, priced: per_kg, total: 9599 }
     - description: above 1 kg
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 5 }] }
-      result: { grams: 1250, priced: Per kg, total: 11999 }
+      result: { grams: 1250, priced: per_kg, total: 11999 }
     - description: 1 kg, under the 2 kg condition
       input: { pricing: *other, group_order: [{ grams: 500, bags: 2 }] }
-      result: { grams: 1000, priced: By bag, total: 10198 }
+      result: { grams: 1000, priced: by_bag, total: 10198 }
     - description: just under 2 kg
       input: { pricing: *other, group_order: [{ grams: 250, bags: 7 }] }
-      result: { grams: 1750, priced: By bag, total: 18598 }
+      result: { grams: 1750, priced: by_bag, total: 18598 }
     - description: exactly 2 kg
       input: { pricing: *other, group_order: [{ grams: 250, bags: 8 }] }
-      result: { grams: 2000, priced: Per kg, total: 18900 }
+      result: { grams: 2000, priced: per_kg, total: 18900 }
