@@ -4,7 +4,7 @@
 > broader picture. The written ADRs, domain documents, domain rules and their
 > examples are what counts.
 
-Working notes to resume the architecture work later. Last updated: 2026-12-24.
+Working notes to resume the architecture work later. Last updated: 2026-12-26.
 Ideas not planned yet are kept in [Backlog.md](../Backlog.md); notes for each
 ADR in [Notes.md](Notes.md). Domain rules are planned in
 [docs/domain/Planned.md](../domain/Planned.md).
@@ -19,6 +19,7 @@ ADR in [Notes.md](Notes.md). Domain rules are planned in
 | ADR-004 — TypeScript monorepo with pnpm workspaces | ✅ Written (`accepted`) |
 | ADR-005 — Web client and HTTP API | ✅ Written (`accepted`) |
 | ADR-006 — Permission model based on resource grants | ✅ Written (`accepted`) |
+| ADR-007 — Pricing rules as graphs, applied in two passes | ✅ Written (`accepted`) |
 | Other ADRs | ⏳ Planned, listed below |
 | Domain document 001 — Pricing | ✅ Written, [001 pricing](../domain/2026-12-23-001-pricing.md) |
 | Other domain rules | ⏳ Planned, in [docs/domain/Planned.md](../domain/Planned.md) |
@@ -64,7 +65,7 @@ the same order.
 | | Host on Railway with Postgres instead of Supabase | platform, cost | MVP | M2 | |
 | | Invite links with role, expiry and revocation | access | MVP | M2 | |
 | | Snapshot the menu and pricing rules when a group order is tied to them | platform, domain | MVP | M2 | |
-| | Pricing engine as an isolated package, run in frontend and backend | platform, domain, quality | MVP | M3 | |
+| ADR-007 | Pricing rules as graphs, applied in two passes | domain, platform | MVP | M2 | ✅ Accepted |
 | | Authentication library: Better Auth | access, platform | MVP | M3 | |
 | | API style: REST + OpenAPI (or tRPC) | platform | MVP | M3 | |
 | | ORM and migrations: Drizzle | platform | MVP | M3 | |

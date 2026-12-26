@@ -94,20 +94,14 @@ Accepted on 2026-12-24.
   order shows when its snapshot was taken, and a refresh is made noticeable.
 - The owner and editors may refresh it.
 
-### Pricing engine as an isolated package
-- Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
-- Pricing rules are a graph, stored as data, not functions. A node has an
-  optional rule and an ordered list of next nodes, each with an optional
-  condition; the first one met is followed. No condition means otherwise, last
-  in the list. Starts at the root node.
-- Navigate first, then apply the rules along the path. Conditions that need a
-  price (such as free delivery above an amount) go in a second pass, after the
-  price is set.
-- Checked on save: no cycles, every path ends in a price.
-- Two engines: price, then cost split. Each also outputs a breakdown of the
-  path taken; the split reads the price's breakdown.
-- Runs in the frontend (instant preview) and in the backend (authoritative
-  total).
+### [ADR-007 — Pricing rules as graphs, applied in two passes](2026-12-26-007-pricing-rules-as-graphs-applied-in-two-passes.md) ✅
+Accepted on 2026-12-26. Replaces the planned "Pricing engine as an isolated
+package": the package itself is in ADR-004.
+- Two graphs per roaster, stored as data: before-price rules set the order
+  price, after-price rules adjust it.
+- Each pass navigates first, then applies the rules on the path.
+- The price engine returns prices and breakdowns; the cost split engine reads
+  them and returns each person's share.
 - Unit and property-based tests (fast-check).
 
 ### Authentication library: Better Auth

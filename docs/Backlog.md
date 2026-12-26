@@ -47,3 +47,4 @@ A guideline, not a commitment; milestones are defined in
 | 4 | Decide whether the observability ADR is too much for the MVP: start with Sentry only and add OpenTelemetry and Grafana Cloud later | Medium | M4 | Observability | ADR-004 review | 2026-12-22 |
 | 5 | Automate dependency updates (Renovate or Dependabot); no ADR planned for it yet. Decide with CI | Low | M3 | ADR-004, CI/CD | ADR-004 review | 2026-12-22 |
 | 6 | Publish the ADRs as a browsable site on GitHub Pages, for example with Log4brains, from a job that runs after a push to `main` | Low | Not set | ADR-002, CI/CD | ADR-002 review | 2026-12-21 |
+| 7 | Make the delivery address rule configurable: today the roaster delivers each group order to a single address (rule 001-003) | Low | Not set | ADR-007 | ADR-007 review | 2026-12-26 |
