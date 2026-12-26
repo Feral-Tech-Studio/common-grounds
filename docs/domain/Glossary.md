@@ -4,7 +4,11 @@
 > broader picture. The written ADRs, domain documents, domain rules and their
 > examples are what counts.
 
-Terms used in the docs and the code. Three kinds of terms are kept apart:
+Terms used in the docs and the code. Their translations for the app's text are in
+[locales/](locales/), one file per language:
+[Brazilian Portuguese](locales/pt-BR.md).
+
+Three kinds of terms are kept apart:
 
 - a **role** is what a grant allows a user to do on one resource;
 - a **persona** is how a user uses the app;
