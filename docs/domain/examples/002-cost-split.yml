@@ -19,6 +19,7 @@
       input:
         pricing: &sample
           roaster: Torra Exemplo
+          currency: BRL
           before:
             root: start
             nodes:
@@ -179,7 +180,7 @@
       result: { delivery: 800, total: 9399, shares: { A: 6233, B: 3166 }, leftover: 1 }
     - description: listed amounts below the fee; the total still stands
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500 } } }
-      result: { delivery: 800, total: 9399, rejected: Amounts do not add up to the delivery fee }
+      result: { delivery: 800, total: 9399, rejected: { code: delivery_amounts_mismatch, listed: 500, fee: 800 } }
     - description: no delivery
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }
       result: { total: 8599, shares: { A: 5733, B: 2866 }, leftover: 1 }

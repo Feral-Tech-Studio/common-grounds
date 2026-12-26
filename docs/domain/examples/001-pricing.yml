@@ -8,6 +8,7 @@
       input:
         pricing: &sample
           roaster: Torra Exemplo
+          currency: BRL
           before:
             root: start
             nodes:
@@ -55,6 +56,7 @@
       input:
         pricing: &other
           roaster: Outra Torra
+          currency: BRL
           before:
             root: start
             nodes:
@@ -123,7 +125,7 @@
       result: { subtotal: 9999, delivery: In-store pickup, total: 9999 }
     - description: delivery unavailable
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Betim }
-      result: { subtotal: 9999, delivery: Unavailable, rejected: No delivery to Betim }
+      result: { subtotal: 9999, delivery: Unavailable, rejected: { code: no_delivery, city: Betim } }
     - description: no delivery
       input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }] }
       result: { subtotal: 9999, total: 9999 }
