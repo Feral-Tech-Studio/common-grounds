@@ -8,15 +8,29 @@
       input:
         pricing: &sample
           roaster: Torra Exemplo
-          root: start
-          nodes:
-            start:
-              next:
-                - { when: { weight: { below: 1000 } }, node: by_bag }
-                - { when: { weight: { equals: 1000 }, bags: { 250: { at_least: 1 } } }, node: by_bag }
-                - { node: per_kg }
-            by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
-            per_kg: { rule: per_kg, tiers: { 1000: 9599, 2000: 9450, 5000: 9250 } }
+          before:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { weight: { below: 1000 } }, node: by_bag }
+                  - { when: { weight: { equals: 1000 }, bags: { 250: { at_least: 1 } } }, node: by_bag }
+                  - { node: per_kg }
+              by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
+              per_kg: { rule: per_kg, tiers: { 1000: 9599, 2000: 9450, 5000: 9250 } }
+          after:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { city: { equals: null } }, node: no_delivery }
+                  - { when: { city: { equals: Belo Horizonte } }, node: delivery }
+                  - { when: { city: { equals: Contagem } }, node: pickup }
+                  - { node: unavailable }
+              no_delivery: {}
+              delivery: { rule: delivery_fee, amount: 800 }
+              pickup: { rule: in_store_pickup }
+              unavailable: { rule: delivery_unavailable }
         group_order: [{ grams: 250, bags: 1 }]
       result: { total: 3599 }
     - description: 2 bags of 250 g
@@ -41,14 +55,15 @@
       input:
         pricing: &other
           roaster: Outra Torra
-          root: start
-          nodes:
-            start:
-              next:
-                - { when: { weight: { below: 2000 } }, node: by_bag }
-                - { node: per_kg }
-            by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
-            per_kg: { rule: per_kg, tiers: { 2000: 9450, 5000: 9250 } }
+          before:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { weight: { below: 2000 } }, node: by_bag }
+                  - { node: per_kg }
+              by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
+              per_kg: { rule: per_kg, tiers: { 2000: 9450, 5000: 9250 } }
         group_order: [{ grams: 500, bags: 2 }]
       result: { total: 10198 }
     - description: 4 bags, then 1
@@ -91,22 +106,27 @@
   columns:
     - { label: Roaster, path: input.pricing.roaster }
     - { label: Group order, path: input.group_order, format: lines }
-    - { label: Delivery set by the roaster, path: input.delivery, format: cents }
+    - { label: City, path: input.city }
+    - { label: Delivery set by the roaster, path: result.delivery, format: cents }
     - { label: Group order total, path: result.subtotal, format: cents }
     - { label: Total, path: result.total, format: cents }
+    - { label: Rejected because, path: result.rejected }
   examples:
     - description: priced by bag, with delivery
-      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], delivery: 800 }
+      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Belo Horizonte }
       result: { subtotal: 9999, delivery: 800, total: 10799 }
     - description: priced by kg, with delivery
-      input: { pricing: *sample, group_order: [{ grams: 500, bags: 4 }], delivery: 800 }
+      input: { pricing: *sample, group_order: [{ grams: 500, bags: 4 }], city: Belo Horizonte }
       result: { subtotal: 18900, delivery: 800, total: 19700 }
     - description: in-store pickup
-      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], delivery: In-store pickup }
+      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Contagem }
       result: { subtotal: 9999, delivery: In-store pickup, total: 9999 }
     - description: delivery unavailable
-      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], delivery: Unavailable }
-      result: { subtotal: 9999, delivery: Unavailable }
+      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }], city: Betim }
+      result: { subtotal: 9999, delivery: Unavailable, rejected: No delivery to Betim }
+    - description: no delivery
+      input: { pricing: *sample, group_order: [{ grams: 250, bags: 4 }] }
+      result: { subtotal: 9999, total: 9999 }
 001-004:
   columns:
     - { label: Roaster, path: input.pricing.roaster }

@@ -5,7 +5,7 @@
     - { label: C, path: input.people.C, format: lines }
     - { label: Subgroup members, path: input.members }
     - { label: Join order, path: input.joined }
-    - { label: Delivery fee, path: input.delivery, format: cents }
+    - { label: Delivery fee, path: result.delivery, format: cents }
     - { label: Total, path: result.total, format: cents }
     - { label: A rounded down, path: result.rounded.A, format: cents }
     - { label: B rounded down, path: result.rounded.B, format: cents }
@@ -19,23 +19,37 @@
       input:
         pricing: &sample
           roaster: Torra Exemplo
-          root: start
-          nodes:
-            start:
-              next:
-                - { when: { weight: { below: 1000 } }, node: by_bag }
-                - { when: { weight: { equals: 1000 }, bags: { 250: { at_least: 1 } } }, node: by_bag }
-                - { node: per_kg }
-            by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
-            per_kg: { rule: per_kg, tiers: { 1000: 9599, 2000: 9450, 5000: 9250 } }
+          before:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { weight: { below: 1000 } }, node: by_bag }
+                  - { when: { weight: { equals: 1000 }, bags: { 250: { at_least: 1 } } }, node: by_bag }
+                  - { node: per_kg }
+              by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
+              per_kg: { rule: per_kg, tiers: { 1000: 9599, 2000: 9450, 5000: 9250 } }
+          after:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { city: { equals: null } }, node: no_delivery }
+                  - { when: { city: { equals: Belo Horizonte } }, node: delivery }
+                  - { when: { city: { equals: Contagem } }, node: pickup }
+                  - { node: unavailable }
+              no_delivery: {}
+              delivery: { rule: delivery_fee, amount: 800 }
+              pickup: { rule: in_store_pickup }
+              unavailable: { rule: delivery_unavailable }
         people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }
       result: { total: 8599, shares: { A: 5733, B: 2866 }, rounded: { A: 5732, B: 2866 }, leftover: 1 }
     - description: two leftover cents, one per person down the list
       input:
         pricing: *sample
         people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }] }
-        delivery: 800
-      result: { total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, rounded: { A: 14441, B: 9716, C: 4991 }, leftover: 2 }
+        city: Belo Horizonte
+      result: { delivery: 800, total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, rounded: { A: 14441, B: 9716, C: 4991 }, leftover: 2 }
     - description: equal shares, people outside subgroups first
       input:
         pricing: *sample
@@ -53,8 +67,8 @@
         pricing: *sample
         people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 1 }], C: [{ grams: 500, bags: 1 }] }
         members: [C]
-        delivery: 800
-      result: { total: 24425, shares: { A: 14442, B: 4992, C: 4991 }, rounded: { A: 14441, B: 4991, C: 4991 }, leftover: 2 }
+        city: Belo Horizonte
+      result: { delivery: 800, total: 24425, shares: { A: 14442, B: 4992, C: 4991 }, rounded: { A: 14441, B: 4991, C: 4991 }, leftover: 2 }
     - description: equal shares, no subgroup, earliest join first
       input:
         pricing: *sample
@@ -86,14 +100,15 @@
       input:
         pricing:
           roaster: Outra Torra
-          root: start
-          nodes:
-            start:
-              next:
-                - { when: { weight: { below: 2000 } }, node: by_bag }
-                - { node: per_kg }
-            by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
-            per_kg: { rule: per_kg, tiers: { 2000: 9450, 5000: 9250 } }
+          before:
+            root: start
+            nodes:
+              start:
+                next:
+                  - { when: { weight: { below: 2000 } }, node: by_bag }
+                  - { node: per_kg }
+              by_bag: { rule: bag_prices, prices: { 250: [3599, 5989, 8599, 9999], 500: [5099] } }
+              per_kg: { rule: per_kg, tiers: { 2000: 9450, 5000: 9250 } }
         people: { A: [{ grams: 250, bags: 4 }], B: [{ grams: 250, bags: 2 }] }
       result: { total: 15988, shares: { A: 10659, B: 5329 }, leftover: 1 }
 002-003:
@@ -126,7 +141,10 @@
     - { label: A, path: input.people.A, format: lines }
     - { label: B, path: input.people.B, format: lines }
     - { label: C, path: input.people.C, format: lines }
-    - { label: Delivery fee, path: input.delivery, format: cents }
+    - { label: Delivery fee, path: result.delivery, format: cents }
+    - { label: Split, path: input.delivery_split.method }
+    - { label: A's amount, path: input.delivery_split.amounts.A, format: cents }
+    - { label: B's amount, path: input.delivery_split.amounts.B, format: cents }
     - { label: Total, path: result.total, format: cents }
     - { label: Leftover cents, path: result.leftover }
     - { label: A pays, path: result.shares.A, format: cents }
@@ -134,17 +152,30 @@
     - { label: C pays, path: result.shares.C, format: cents }
   examples:
     - description: priced by bag, rounded once after adding the fee
-      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, delivery: 800 }
-      result: { total: 9399, shares: { A: 6133, B: 3266 }, leftover: 1 }
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Equally } }
+      result: { delivery: 800, total: 9399, shares: { A: 6133, B: 3266 }, leftover: 1 }
     - description: priced by bag, no rounding
-      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, delivery: 800 }
-      result: { total: 9498, shares: { A: 5499, B: 3999 }, leftover: 0 }
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Equally } }
+      result: { delivery: 800, total: 9498, shares: { A: 5499, B: 3999 }, leftover: 0 }
     - description: priced by weight, three people, two leftover cents
       input:
         pricing: *sample
         people: { A: [{ grams: 500, bags: 3 }], B: [{ grams: 500, bags: 2 }], C: [{ grams: 500, bags: 1 }] }
-        delivery: 800
-      result: { total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, leftover: 2 }
+        city: Belo Horizonte
+        delivery_split: { method: Equally }
+      result: { delivery: 800, total: 29150, shares: { A: 14442, B: 9717, C: 4991 }, leftover: 2 }
+    - description: proportional, no rounding
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Proportionally } }
+      result: { delivery: 800, total: 9399, shares: { A: 6266, B: 3133 }, leftover: 0 }
+    - description: proportional to item prices, not to weight
+      input: { pricing: *sample, people: { A: [{ grams: 500, bags: 1 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: Proportionally } }
+      result: { delivery: 800, total: 9498, shares: { A: 5568, B: 3930 }, leftover: 1 }
+    - description: only the person who receives the delivery pays the fee
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { B: 800 } } }
+      result: { delivery: 800, total: 9399, shares: { A: 5733, B: 3666 }, leftover: 1 }
+    - description: two people pay different amounts
+      input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] }, city: Belo Horizonte, delivery_split: { method: By amounts, amounts: { A: 500, B: 300 } } }
+      result: { delivery: 800, total: 9399, shares: { A: 6233, B: 3166 }, leftover: 1 }
     - description: no delivery
       input: { pricing: *sample, people: { A: [{ grams: 250, bags: 2 }], B: [{ grams: 250, bags: 1 }] } }
       result: { total: 8599, shares: { A: 5733, B: 2866 }, leftover: 1 }

@@ -41,7 +41,8 @@ working notes, not a domain document.
   - Priced by bag: each person pays for their own bags; the 250 g bags share
     the price for their number of bags.
   - Priced by weight: each person pays in proportion to the weight they ordered.
-- Delivery: one fee, divided equally among the people in the group order.
+- Delivery: one fee, split as the group chooses: equally (default),
+  proportionally, or by a list of people and amounts.
 
 ### [Rounding and leftover cents](2026-12-24-002-cost-split.md) ✅
 - Written as [2026-12-24-002-cost-split.md](2026-12-24-002-cost-split.md)
@@ -111,6 +112,8 @@ working notes, not a domain document.
   roaster delivers everything to one address) → **closed** (manual action,
   suggested once received and every card is paid; allowed with unpaid cards).
   **Cancelled** from open, issued or received.
+- A group order the price engine rejects is not cancelled: it stays open, shows
+  the reason and cannot be issued until fixed.
 - Paid flags stay editable after closing.
 - Group orders can be duplicated; the new one keeps the people.
 
