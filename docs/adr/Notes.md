@@ -96,6 +96,16 @@ Accepted on 2026-12-24.
 
 ### Pricing engine as an isolated package
 - Pure TypeScript package with no I/O: pricing tiers, per-kg rules and the split.
+- Pricing rules are a graph, stored as data, not functions. A node has an
+  optional rule and an ordered list of next nodes, each with an optional
+  condition; the first one met is followed. No condition means otherwise, last
+  in the list. Starts at the root node.
+- Navigate first, then apply the rules along the path. Conditions that need a
+  price (such as free delivery above an amount) go in a second pass, after the
+  price is set.
+- Checked on save: no cycles, every path ends in a price.
+- Two engines: price, then cost split. Each also outputs a breakdown of the
+  path taken; the split reads the price's breakdown.
 - Runs in the frontend (instant preview) and in the backend (authoritative
   total).
 - Unit and property-based tests (fast-check).
