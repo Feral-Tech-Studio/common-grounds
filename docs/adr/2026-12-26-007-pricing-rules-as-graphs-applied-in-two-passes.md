@@ -108,7 +108,9 @@ returns:
 
 - a status, priced or rejected;
 - the breakdown up to that point, and the prices already set;
-- when rejected, the reason, so the group can see why.
+- when rejected, the reason, so the group can see why: a **code and its values**,
+  such as `no_delivery` and the city, never text. The user interface turns it
+  into a message in the reader's language.
 
 The engine never changes the group order: what a rejection does to it is up to
 the caller.
@@ -126,8 +128,8 @@ the group. There are three methods, which later after-price adjustments can use
 too: equally, proportionally, or by a list of people and amounts. Their meaning
 is in domain rule 002-004.
 
-It may also **reject** the group order, with a reason, when the split cannot be
-done, such as when the listed amounts do not add up to the delivery fee. The
+It may also **reject** the group order, with a reason in the same form, when the
+split cannot be done, such as when the listed amounts do not add up to the delivery fee. The
 prices already set stay valid and are still returned.
 
 ### Checks on save
